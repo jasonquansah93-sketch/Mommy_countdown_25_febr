@@ -1,9 +1,14 @@
+/**
+ * Editorial time stat — no card, no box, no border.
+ * The large number sits directly on the ScreenBackground warm gradient,
+ * feeling like a magazine spread rather than a UI widget.
+ */
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { useProfile } from '../../context/ProfileContext';
 import { useDesign } from '../../context/DesignContext';
 import { getDaysRemaining } from '../../utils/date';
-import { SHADOW, RADIUS, SPACING } from '../../constants/tokens';
+import { SPACING } from '../../constants/tokens';
 
 export default function TimeRemainingCard() {
   const { profile } = useProfile();
@@ -12,82 +17,70 @@ export default function TimeRemainingCard() {
   const daysLeft = getDaysRemaining(profile.dueDate);
 
   return (
-    <View
-      style={[
-        styles.card,
-        {
-          backgroundColor: colors.surface,
-          borderColor: colors.accent,
-        },
-      ]}
-    >
-      <Text style={[styles.label, { color: colors.textSecondary }]}>TIME REMAINING</Text>
+    <View style={[styles.container, { borderTopColor: colors.accent }]}>
+      <Text style={[styles.label, { color: colors.textSecondary }]}>
+        TIME REMAINING
+      </Text>
       {countdownStarted ? (
-        <>
-          <Text style={[styles.number, { color: colors.primary }]}>{daysLeft}</Text>
-          <Text style={[styles.unit, { color: colors.text }]}>DAYS</Text>
-          <View style={[styles.accentBar, { backgroundColor: colors.primary }]} />
-        </>
+        <View style={styles.statRow}>
+          <Text style={[styles.number, { color: colors.text }]}>{daysLeft}</Text>
+          <Text style={[styles.unit, { color: colors.primary }]}>days</Text>
+        </View>
       ) : (
-        <>
-          <Text style={[styles.placeholder, { color: colors.accent }]}>--</Text>
-          <Text style={[styles.placeholderHint, { color: colors.textSecondary }]}>
-            Start your countdown to see
+        <View style={styles.statRow}>
+          <Text style={[styles.numberMuted, { color: colors.accent }]}>—</Text>
+          <Text style={[styles.unitMuted, { color: colors.textSecondary }]}>
+            Start countdown to see
           </Text>
-        </>
+        </View>
       )}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  card: {
+  container: {
     marginHorizontal: SPACING.screenH,
-    marginTop: 16,
-    borderRadius: RADIUS.card,
-    paddingVertical: 32,
-    paddingHorizontal: 24,
-    alignItems: 'center',
-    borderWidth: 1,
-    ...SHADOW.elevated,
+    marginTop: 32,
+    paddingTop: 28,
+    borderTopWidth: 1,
   },
   label: {
-    fontSize: 13,
-    fontWeight: '700',
+    fontSize: 11,
+    fontWeight: '600',
     letterSpacing: 2,
-    marginBottom: 8,
     textTransform: 'uppercase',
+    marginBottom: 8,
+  },
+  statRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    gap: 10,
   },
   number: {
-    fontSize: 88,
+    fontSize: 96,
     fontWeight: '900',
     fontVariant: ['tabular-nums'],
     lineHeight: 96,
-    letterSpacing: -2,
+    letterSpacing: -4,
   },
   unit: {
-    fontSize: 18,
-    fontWeight: '700',
-    letterSpacing: 3,
-    marginTop: 4,
+    fontSize: 22,
+    fontWeight: '300',
+    letterSpacing: 0.5,
+    marginBottom: 10,
+    textTransform: 'lowercase',
   },
-  accentBar: {
-    width: 40,
-    height: 3,
-    borderRadius: 2,
-    marginTop: 16,
-    opacity: 0.5,
-  },
-  placeholder: {
-    fontSize: 88,
-    fontWeight: '900',
+  numberMuted: {
+    fontSize: 96,
+    fontWeight: '200',
     lineHeight: 96,
-    opacity: 0.3,
   },
-  placeholderHint: {
+  unitMuted: {
     fontSize: 14,
-    fontWeight: '500',
-    marginTop: 8,
-    textAlign: 'center',
+    fontWeight: '400',
+    marginBottom: 14,
+    maxWidth: 140,
+    lineHeight: 20,
   },
 });
