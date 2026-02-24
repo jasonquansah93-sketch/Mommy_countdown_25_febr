@@ -112,7 +112,7 @@ export default function PaywallScreen() {
           <Text style={styles.eyebrow}>MOMMYCOUNT PLUS</Text>
           <Text style={styles.heroHeadline}>Your story deserves{'\n'}to be kept.</Text>
           <Text style={styles.heroSub}>
-            One year of premium. Less than a coffee a month.
+            One season. One story. Kept forever.
           </Text>
         </Animated.View>
 
