@@ -1,13 +1,13 @@
 import { AppTheme, ThemeColors } from '../types';
 
 export const DEFAULT_COLORS: ThemeColors = {
-  primary: '#E91E8C',
-  secondary: '#FF6FB7',
-  background: '#FFF0F5',
+  primary: '#C4927A',
+  secondary: '#D4A896',
+  background: '#F9F6F2',
   surface: '#FFFFFF',
-  text: '#2D2D2D',
-  textSecondary: '#888888',
-  accent: '#FFB6D9',
+  text: '#2C2825',
+  textSecondary: '#9A9390',
+  accent: '#EDE9E1',
 };
 
 export const THEMES: AppTheme[] = [
@@ -111,13 +111,13 @@ export const THEMES: AppTheme[] = [
     id: 'basic',
     name: 'Basic',
     colors: {
-      primary: '#E91E8C',
-      secondary: '#FF6FB7',
-      background: '#FDFBF7',
+      primary: '#C4927A',
+      secondary: '#D4A896',
+      background: '#F9F6F2',
       surface: '#FFFFFF',
-      text: '#2D2D2D',
-      textSecondary: '#888888',
-      accent: '#FFB6D9',
+      text: '#2C2825',
+      textSecondary: '#9A9390',
+      accent: '#EDE9E1',
     },
   },
 ];

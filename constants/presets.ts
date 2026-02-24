@@ -4,9 +4,9 @@ export const DESIGN_PRESETS: DesignPreset[] = [
   {
     id: 'basic',
     name: 'Basic',
-    description: 'Reset to default – neutral warm white, original app style',
+    description: 'Warm ivory, refined minimal — the signature look',
     themeId: 'basic',
-    fontFamily: 'Fredoka',
+    fontFamily: 'Poppins',
     filter: 'none',
     premium: false,
     hideGenderLabel: true,
