@@ -19,6 +19,8 @@ import { Moment, Milestone } from '../../types/pregnancy';
 import { formatDateLabel, getDaysRemaining, getMilestoneDateState } from '../../utils/date';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { loadJSON, saveJSON } from '../../utils/storage';
+import ScreenBackground from '../../components/shared/ScreenBackground';
+import { SHADOW, RADIUS } from '../../constants/tokens';
 
 const PAYWALL_100_KEY = 'mommy_paywall_100shown';
 
@@ -198,14 +200,14 @@ export default function JourneyScreen() {
 
   if (!isLoaded) {
     return (
-      <View style={[styles.container, { backgroundColor: colors.background }]}>
+      <ScreenBackground>
         <Text style={{ color: colors.textSecondary, padding: 20 }}>Loading...</Text>
-      </View>
+      </ScreenBackground>
     );
   }
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
+    <ScreenBackground>
       <LinearGradient
         colors={[colors.primary, colors.secondary]}
         start={{ x: 0, y: 0 }}
@@ -416,14 +418,11 @@ export default function JourneyScreen() {
 
         <View style={styles.bottomSpacer} />
       </ScrollView>
-    </View>
+    </ScreenBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
   header: {
     paddingTop: 0,
     paddingHorizontal: 16,
@@ -476,11 +475,7 @@ const styles = StyleSheet.create({
   },
   ctaButtonWrapper: {
     marginBottom: 8,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.15,
-    shadowRadius: 4,
-    elevation: 3,
+    ...SHADOW.card,
   },
   ctaButton: {
     borderRadius: 16,
@@ -518,13 +513,9 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   momentCard: {
-    borderRadius: 12,
+    borderRadius: RADIUS.inner,
     padding: 12,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.08,
-    shadowRadius: 4,
-    elevation: 2,
+    ...SHADOW.card,
   },
   momentImage: {
     width: '100%',

@@ -7,6 +7,7 @@ import PresetsTab from '../../components/design/PresetsTab';
 import ColorsTab from '../../components/design/ColorsTab';
 import TypographyTab from '../../components/design/TypographyTab';
 import PhotoFiltersTab from '../../components/design/PhotoFiltersTab';
+import ScreenBackground from '../../components/shared/ScreenBackground';
 
 const TABS = ['Presets', 'Colors', 'Typography', 'Photo &\nFilters'] as const;
 
@@ -15,7 +16,7 @@ export default function DesignScreen() {
   const [activeTab, setActiveTab] = useState(0);
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
+    <ScreenBackground>
       <DesignHeader />
 
       <ScrollView
@@ -67,14 +68,11 @@ export default function DesignScreen() {
         {activeTab === 2 ? <TypographyTab /> : null}
         {activeTab === 3 ? <PhotoFiltersTab /> : null}
       </ScrollView>
-    </View>
+    </ScreenBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
   scroll: {
     flex: 1,
   },

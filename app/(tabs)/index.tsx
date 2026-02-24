@@ -9,6 +9,7 @@ import JourneyProgress from '../../components/home/JourneyProgress';
 import PregnancyDetailsCard from '../../components/home/PregnancyDetailsCard';
 import GenderSelector from '../../components/home/GenderSelector';
 import CustomizeCTA from '../../components/home/CustomizeCTA';
+import ScreenBackground from '../../components/shared/ScreenBackground';
 
 // Approximate Y positions for scrolling
 const PREGNANCY_DETAILS_Y = 480; // Scroll target for "START YOUR COUNTDOWN" button
@@ -30,16 +31,16 @@ export default function HomeScreen() {
 
   if (isLoaded === false) {
     return (
-      <View style={[styles.container, { backgroundColor: colors.background }]}>
+      <ScreenBackground>
         <View style={styles.center}>
           <Text style={{ color: colors.textSecondary }}>Loading...</Text>
         </View>
-      </View>
+      </ScreenBackground>
     );
   }
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
+    <ScreenBackground>
       <GradientHeader />
       <ScrollView
         ref={scrollRef}
@@ -54,7 +55,7 @@ export default function HomeScreen() {
         <GenderSelector />
         <CustomizeCTA />
       </ScrollView>
-    </View>
+    </ScreenBackground>
   );
 }
 

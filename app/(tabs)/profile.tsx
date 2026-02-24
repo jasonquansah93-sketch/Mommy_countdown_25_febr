@@ -20,6 +20,8 @@ import { useDesign } from '../../context/DesignContext';
 import { usePremium } from '../../context/PremiumContext';
 import { getDaysRemaining, formatDateLabel } from '../../utils/date';
 import { loadJSON, saveJSON } from '../../utils/storage';
+import ScreenBackground from '../../components/shared/ScreenBackground';
+import { SHADOW, RADIUS } from '../../constants/tokens';
 
 // ─── Reminders persistence ───────────────────────────────────────────────────
 const REMINDERS_KEY = 'mommy_reminders';
@@ -229,7 +231,8 @@ export default function ProfileScreen() {
   const iconPrimaryBg = colors.background;
 
   return (
-    <SafeAreaView style={[styles.safeArea, { backgroundColor: '#F8F4EF' }]} edges={['top']}>
+    <ScreenBackground>
+    <SafeAreaView style={styles.safeArea} edges={['top']}>
       <ScrollView
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
@@ -526,21 +529,16 @@ export default function ProfileScreen() {
         </KeyboardAvoidingView>
       </Modal>
     </SafeAreaView>
+    </ScreenBackground>
   );
 }
 
 // ─── Styles ──────────────────────────────────────────────────────────────────
-const CARD_RADIUS = 18;
-const CARD_SHADOW = {
-  shadowColor: '#000',
-  shadowOffset: { width: 0, height: 2 },
-  shadowOpacity: 0.07,
-  shadowRadius: 8,
-  elevation: 3,
-};
+const CARD_RADIUS = RADIUS.card;
+const CARD_SHADOW = SHADOW.card;
 
 const styles = StyleSheet.create({
-  safeArea: { flex: 1 },
+  safeArea: { flex: 1, backgroundColor: 'transparent' },
   scroll: { flex: 1 },
   scrollContent: {
     paddingHorizontal: 16,
