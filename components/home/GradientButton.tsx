@@ -3,6 +3,7 @@ import { TouchableOpacity, Text, StyleSheet, View, ViewStyle } from 'react-nativ
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { useDesign } from '../../context/DesignContext';
+import { RADIUS } from '../../constants/tokens';
 
 interface Props {
   title: string;
@@ -15,9 +16,18 @@ interface Props {
 export default function GradientButton({ title, onPress, icon, style, compact }: Props) {
   const { colors } = useDesign();
 
+  // Primary-colored glow for the button wrapper
+  const glowStyle = {
+    shadowColor: colors.primary,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.38,
+    shadowRadius: 14,
+    elevation: 8,
+  };
+
   if (compact === true) {
     return (
-      <TouchableOpacity onPress={onPress} activeOpacity={0.7} style={style}>
+      <TouchableOpacity onPress={onPress} activeOpacity={0.7} style={[glowStyle, style]}>
         <LinearGradient
           colors={[colors.primary, colors.secondary]}
           start={{ x: 0, y: 0 }}
@@ -33,7 +43,7 @@ export default function GradientButton({ title, onPress, icon, style, compact }:
   }
 
   return (
-    <TouchableOpacity onPress={onPress} activeOpacity={0.8} style={style}>
+    <TouchableOpacity onPress={onPress} activeOpacity={0.8} style={[glowStyle, style]}>
       <LinearGradient
         colors={[colors.primary, colors.secondary]}
         start={{ x: 0, y: 0 }}
@@ -53,9 +63,9 @@ export default function GradientButton({ title, onPress, icon, style, compact }:
 
 const styles = StyleSheet.create({
   gradient: {
-    borderRadius: 28,
-    paddingVertical: 14,
-    paddingHorizontal: 24,
+    borderRadius: RADIUS.button,
+    paddingVertical: 16,
+    paddingHorizontal: 28,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -68,15 +78,15 @@ const styles = StyleSheet.create({
   },
   text: {
     color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '700',
-    letterSpacing: 1,
+    fontSize: 15,
+    fontWeight: '800',
+    letterSpacing: 1.2,
     textTransform: 'uppercase',
   },
   compactGradient: {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
   },

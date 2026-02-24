@@ -1,17 +1,21 @@
 /**
  * ScreenBackground — free-tier warm base layer.
  *
- * Wraps the root of every tab screen with a subtle two-stop vertical gradient
- * derived from the active theme's background color. Replaces flat
- * `backgroundColor: colors.background` roots.
+ * Renders a clearly visible two-stop vertical gradient derived from the active
+ * theme: white (top) → blended accent color (bottom). The result is a warm,
+ * elegant tint that is immediately perceptible without being distracting.
  *
- * RULE: Never use GRADIENT.cinematic here. That is Premium-only.
+ * Also applies a subtle fade-in mount animation (200ms) that respects
+ * the system Reduce Motion preference.
+ *
+ * RULE: Never use GRADIENT.cinematic here. Premium cinematic is paywall/ambient only.
  */
-import React from 'react';
-import { StyleSheet, ViewStyle } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { Animated, StyleSheet, ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useDesign } from '../../context/DesignContext';
 import { GRADIENT } from '../../constants/tokens';
+import { useReducedMotion } from '../../utils/motion';
 
 interface Props {
   children: React.ReactNode;
@@ -20,17 +24,32 @@ interface Props {
 
 export default function ScreenBackground({ children, style }: Props) {
   const { colors } = useDesign();
-  const [top, bottom] = GRADIENT.warmBase(colors.background);
+  const reducedMotion = useReducedMotion();
+
+  const [top, bottom] = GRADIENT.warmBase(colors.surface, colors.accent);
+
+  // Subtle fade-in on mount
+  const opacity = useRef(new Animated.Value(reducedMotion ? 1 : 0)).current;
+
+  useEffect(() => {
+    if (reducedMotion) return;
+    Animated.timing(opacity, {
+      toValue: 1,
+      duration: 200,
+      useNativeDriver: true,
+    }).start();
+  }, [reducedMotion]);
 
   return (
-    <LinearGradient
-      colors={[top, bottom]}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 0, y: 1 }}
-      style={[styles.root, style]}
-    >
+    <Animated.View style={[styles.root, { opacity }, style]}>
+      <LinearGradient
+        colors={[top, bottom]}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 0, y: 1 }}
+        style={StyleSheet.absoluteFill}
+      />
       {children}
-    </LinearGradient>
+    </Animated.View>
   );
 }
 
