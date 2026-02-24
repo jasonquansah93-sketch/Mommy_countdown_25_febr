@@ -5,27 +5,35 @@
  * (paywall, ambient mode). Do NOT apply it to any free-tier tab screen.
  */
 
-import { shadeColor } from '../utils/color';
+import { blendColors } from '../utils/color';
 
-// ─── Shadows ─────────────────────────────────────────────────────────────────
+// ─── Shadows ──────────────────────────────────────────────────────────────────
 export const SHADOW = {
-  /** Standard card elevation */
-  card: {
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.09,
-    shadowRadius: 10,
-    elevation: 4,
-  },
-  /** Light-touch elevation for small badges / inner elements */
+  /** Barely-there elevation — inline text badges, minor elements */
   subtle: {
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.06,
-    shadowRadius: 4,
-    elevation: 2,
+    shadowOpacity: 0.07,
+    shadowRadius: 6,
+    elevation: 3,
   },
-  /** Modal / bottom sheet elevation */
+  /** Standard card elevation */
+  card: {
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.13,
+    shadowRadius: 18,
+    elevation: 7,
+  },
+  /** Featured / hero card elevation */
+  elevated: {
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.2,
+    shadowRadius: 28,
+    elevation: 12,
+  },
+  /** Modal / bottom sheet */
   modal: {
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 6 },
@@ -33,20 +41,33 @@ export const SHADOW = {
     shadowRadius: 14,
     elevation: 10,
   },
+  /**
+   * Primary-colored glow — applied to gradient CTA buttons.
+   * Call with the active theme's primary color.
+   */
+  glow: (primaryColor: string) => ({
+    shadowColor: primaryColor,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.38,
+    shadowRadius: 14,
+    elevation: 8,
+  }),
 } as const;
 
 // ─── Border radii ─────────────────────────────────────────────────────────────
 export const RADIUS = {
-  card: 18,
-  inner: 12,
-  pill: 20,
+  card: 20,
+  inner: 14,
+  pill: 28,
+  button: 28,
 } as const;
 
 // ─── Spacing ──────────────────────────────────────────────────────────────────
 export const SPACING = {
-  screenH: 16,   // horizontal screen padding
-  cardGap: 12,   // gap between sibling cards
-  sectionGap: 24, // gap between sections
+  screenH: 16,
+  cardGap: 14,
+  sectionGap: 28,
+  cardPad: 22,
 } as const;
 
 // ─── Gradients ────────────────────────────────────────────────────────────────
@@ -58,9 +79,21 @@ export const GRADIENT = {
   cinematic: ['#1a0829', '#3b0f6e', '#6a1b9a'] as const,
 
   /**
-   * Free base warm gradient — derived from the active theme's background color.
-   * Produces a very subtle two-stop vertical tint (6% darker at bottom).
-   * Safe to use on all free-tier tab screens.
+   * Free base warm gradient — VISIBLY tinted from white to a blended accent.
+   *
+   * Uses the theme's surface (white) as the top stop and blends it with the
+   * accent color at 45% weight for the bottom stop. This produces a clearly
+   * perceptible, elegant warm tint on every theme without being overpowering.
+   *
+   * Examples:
+   *   Rose:     #FFFFFF → #FFD4E9
+   *   Lavender: #FFFFFF → #E3DAFF
+   *   Ocean:    #FFFFFF → #CEEEFF
+   *   Sage:     #FFFFFF → #D5ECCE
+   *   Sunset:   #FFFFFF → #FFE2C4
    */
-  warmBase: (bg: string): [string, string] => [bg, shadeColor(bg, -6)],
+  warmBase: (surface: string, accent: string): [string, string] => [
+    surface,
+    blendColors(surface, accent, 0.45),
+  ],
 } as const;
