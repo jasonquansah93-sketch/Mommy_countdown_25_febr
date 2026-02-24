@@ -28,20 +28,28 @@ export default function ScreenBackground({ children, style }: Props) {
 
   const [top, bottom] = GRADIENT.warmBase(colors.surface, colors.accent);
 
-  // Subtle fade-in on mount
+  // Calm slide-fade on mount: 320ms, intentional, not bouncy
   const opacity = useRef(new Animated.Value(reducedMotion ? 1 : 0)).current;
+  const translateY = useRef(new Animated.Value(reducedMotion ? 0 : 6)).current;
 
   useEffect(() => {
     if (reducedMotion) return;
-    Animated.timing(opacity, {
-      toValue: 1,
-      duration: 200,
-      useNativeDriver: true,
-    }).start();
+    Animated.parallel([
+      Animated.timing(opacity, {
+        toValue: 1,
+        duration: 320,
+        useNativeDriver: true,
+      }),
+      Animated.timing(translateY, {
+        toValue: 0,
+        duration: 320,
+        useNativeDriver: true,
+      }),
+    ]).start();
   }, [reducedMotion]);
 
   return (
-    <Animated.View style={[styles.root, { opacity }, style]}>
+    <Animated.View style={[styles.root, { opacity, transform: [{ translateY }] }, style]}>
       <LinearGradient
         colors={[top, bottom]}
         start={{ x: 0, y: 0 }}
