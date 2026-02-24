@@ -20,7 +20,7 @@ import { formatDateLabel, getDaysRemaining, getMilestoneDateState } from '../../
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { loadJSON, saveJSON } from '../../utils/storage';
 import ScreenBackground from '../../components/shared/ScreenBackground';
-import { SHADOW, RADIUS } from '../../constants/tokens';
+import { SHADOW, RADIUS, SPACING } from '../../constants/tokens';
 
 const PAYWALL_100_KEY = 'mommy_paywall_100shown';
 
@@ -91,7 +91,7 @@ export default function JourneyScreen() {
   const renderMomentItem = useCallback(
     ({ item }: { item: Moment }) => (
       <TouchableOpacity
-        style={[styles.momentCard, { backgroundColor: colors.surface }]}
+        style={[styles.momentCard, { backgroundColor: colors.surface, borderColor: colors.accent }]}
         onPress={() => handleMomentPress(item.id)}
         activeOpacity={0.8}
       >
@@ -208,16 +208,17 @@ export default function JourneyScreen() {
 
   return (
     <ScreenBackground>
-      <LinearGradient
-        colors={[colors.primary, colors.secondary]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 0 }}
-        style={[styles.header, { paddingTop: insets.top + 16 }]}
-      >
-        <Text style={styles.headerTitle}>Your Pregnancy Journey</Text>
-        <Text style={styles.headerSubtitle}>
-          Every moment, memory and milestone in one place.
-        </Text>
+      <View style={styles.headerWrapper}>
+        <LinearGradient
+          colors={[colors.primary, colors.secondary, colors.secondary + 'CC']}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 1 }}
+          style={[styles.header, { paddingTop: insets.top + 18 }]}
+        >
+          <Text style={styles.headerTitle}>Your Pregnancy Journey</Text>
+          <Text style={styles.headerSubtitle}>
+            Every moment, memory and milestone in one place.
+          </Text>
 
         {(hasMultiplePregnancies || !activePregnancy) && (
           <View style={styles.dropdownWrapper}>
@@ -279,7 +280,16 @@ export default function JourneyScreen() {
             </ScrollView>
           </View>
         )}
-      </LinearGradient>
+        </LinearGradient>
+        {/* Soft gradient shadow below header */}
+        <LinearGradient
+          colors={[colors.primary + '28', 'transparent']}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 0, y: 1 }}
+          style={styles.headerShadowFade}
+          pointerEvents="none"
+        />
+      </View>
 
       <ScrollView
         style={styles.scroll}
@@ -290,7 +300,16 @@ export default function JourneyScreen() {
           <TouchableOpacity
             onPress={() => router.push('/modal/add-moment')}
             activeOpacity={0.8}
-            style={styles.ctaButtonWrapper}
+            style={[
+              styles.ctaButtonWrapper,
+              {
+                shadowColor: colors.primary,
+                shadowOffset: { width: 0, height: 6 },
+                shadowOpacity: 0.4,
+                shadowRadius: 16,
+                elevation: 10,
+              },
+            ]}
           >
             <LinearGradient
               colors={[colors.primary, colors.secondary]}
@@ -423,20 +442,35 @@ export default function JourneyScreen() {
 }
 
 const styles = StyleSheet.create({
+  headerWrapper: {
+    zIndex: 1,
+  },
   header: {
     paddingTop: 0,
-    paddingHorizontal: 16,
-    paddingBottom: 20,
+    paddingHorizontal: SPACING.screenH,
+    paddingBottom: 26,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.15,
+    shadowRadius: 12,
+    elevation: 8,
+  },
+  headerShadowFade: {
+    height: 18,
+    marginTop: -1,
   },
   headerTitle: {
     color: '#FFFFFF',
-    fontSize: 24,
-    fontWeight: '700',
-    marginBottom: 4,
+    fontSize: 26,
+    fontWeight: '900',
+    marginBottom: 6,
+    letterSpacing: -0.3,
   },
   headerSubtitle: {
-    color: 'rgba(255,255,255,0.9)',
+    color: 'rgba(255,255,255,0.85)',
     fontSize: 15,
+    fontWeight: '400',
+    lineHeight: 22,
   },
   dropdownWrapper: {
     marginTop: 16,
@@ -449,7 +483,7 @@ const styles = StyleSheet.create({
   dropdownItem: {
     paddingVertical: 8,
     paddingHorizontal: 14,
-    borderRadius: 10,
+    borderRadius: 12,
     backgroundColor: 'rgba(255,255,255,0.2)',
     marginRight: 8,
   },
@@ -467,84 +501,93 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollContent: {
-    paddingHorizontal: 16,
+    paddingHorizontal: SPACING.screenH,
   },
   ctaSection: {
-    marginTop: 24,
-    marginBottom: 40,
+    marginTop: 28,
+    marginBottom: 36,
   },
   ctaButtonWrapper: {
-    marginBottom: 8,
-    ...SHADOW.card,
+    marginBottom: 10,
+    // Primary-colored glow applied dynamically via inline style
   },
   ctaButton: {
-    borderRadius: 16,
-    paddingVertical: 16,
+    borderRadius: RADIUS.button,
+    paddingVertical: 18,
     alignItems: 'center',
     justifyContent: 'center',
   },
   ctaButtonText: {
     color: '#FFFFFF',
     fontSize: 17,
-    fontWeight: '700',
+    fontWeight: '800',
+    letterSpacing: 0.3,
   },
   ctaHelper: {
     fontSize: 13,
     textAlign: 'center',
   },
   section: {
-    marginBottom: 32,
+    marginBottom: 36,
   },
   sectionTitle: {
-    fontSize: 20,
-    fontWeight: '700',
-    marginBottom: 16,
+    fontSize: 22,
+    fontWeight: '900',
+    marginBottom: 18,
+    letterSpacing: -0.2,
   },
   placeholderCard: {
-    borderRadius: 16,
+    borderRadius: RADIUS.card,
     borderWidth: 1,
-    paddingVertical: 48,
-    paddingHorizontal: 24,
+    paddingVertical: 56,
+    paddingHorizontal: 28,
     alignItems: 'center',
     justifyContent: 'center',
+    ...SHADOW.subtle,
   },
   placeholderText: {
     fontSize: 15,
     textAlign: 'center',
+    lineHeight: 24,
   },
   momentCard: {
-    borderRadius: RADIUS.inner,
-    padding: 12,
+    borderRadius: RADIUS.card,
+    padding: 16,
+    borderWidth: 1,
     ...SHADOW.card,
   },
   momentImage: {
     width: '100%',
-    height: 120,
-    borderRadius: 8,
-    marginBottom: 8,
+    height: 160,
+    borderRadius: RADIUS.inner,
+    marginBottom: 12,
   },
   momentDate: {
     fontSize: 12,
     marginBottom: 4,
+    fontWeight: '500',
+    letterSpacing: 0.3,
   },
   momentText: {
-    fontSize: 14,
+    fontSize: 15,
+    fontWeight: '600',
+    lineHeight: 22,
   },
   viewAllBtn: {
-    marginTop: 12,
-    paddingVertical: 12,
-    borderRadius: 12,
+    marginTop: 14,
+    paddingVertical: 14,
+    borderRadius: RADIUS.inner,
     borderWidth: 1.5,
     alignItems: 'center',
   },
   viewAllText: {
     fontSize: 15,
-    fontWeight: '600',
+    fontWeight: '700',
   },
   infoBox: {
-    borderRadius: 12,
+    borderRadius: RADIUS.inner,
     borderWidth: 1,
-    padding: 16,
+    padding: 18,
     marginBottom: 16,
   },
   infoBoxText: {
@@ -552,15 +595,16 @@ const styles = StyleSheet.create({
     lineHeight: 22,
   },
   milestoneContainer: {
-    borderRadius: 16,
+    borderRadius: RADIUS.card,
     borderWidth: 1,
     overflow: 'hidden',
+    ...SHADOW.card,
   },
   milestoneEntry: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 16,
-    paddingHorizontal: 16,
+    paddingVertical: 18,
+    paddingHorizontal: 18,
     borderBottomWidth: 1,
   },
   milestoneCircle: {
@@ -585,9 +629,9 @@ const styles = StyleSheet.create({
     fontSize: 12,
   },
   lowerInfoBox: {
-    borderRadius: 12,
+    borderRadius: RADIUS.inner,
     borderWidth: 1,
-    padding: 16,
+    padding: 18,
     marginBottom: 40,
   },
   lowerInfoText: {
@@ -598,13 +642,14 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   finalTitle: {
-    fontSize: 20,
-    fontWeight: '700',
+    fontSize: 22,
+    fontWeight: '900',
     marginBottom: 12,
+    letterSpacing: -0.2,
   },
   finalText: {
     fontSize: 15,
-    lineHeight: 22,
+    lineHeight: 24,
   },
   bottomSpacer: {
     height: 100,
