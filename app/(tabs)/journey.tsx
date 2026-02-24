@@ -11,6 +11,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useDesign } from '../../context/DesignContext';
+// LinearGradient kept for moment CTA button only
 import { useRouter } from 'expo-router';
 import { usePregnancy } from '../../context/PregnancyContext';
 import { useProfile } from '../../context/ProfileContext';
@@ -91,7 +92,7 @@ export default function JourneyScreen() {
   const renderMomentItem = useCallback(
     ({ item }: { item: Moment }) => (
       <TouchableOpacity
-        style={[styles.momentCard, { backgroundColor: colors.surface, borderColor: colors.accent }]}
+        style={[styles.momentCard, { backgroundColor: colors.surface }]}
         onPress={() => handleMomentPress(item.id)}
         activeOpacity={0.8}
       >
@@ -208,15 +209,9 @@ export default function JourneyScreen() {
 
   return (
     <ScreenBackground>
-      <View style={styles.headerWrapper}>
-        <LinearGradient
-          colors={[colors.primary, colors.secondary, colors.secondary + 'CC']}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={[styles.header, { paddingTop: insets.top + 18 }]}
-        >
-          <Text style={styles.headerTitle}>Your Pregnancy Journey</Text>
-          <Text style={styles.headerSubtitle}>
+      <View style={[styles.headerWrapper, { paddingTop: insets.top + 28, paddingHorizontal: SPACING.screenH, paddingBottom: 20, borderBottomWidth: 1, borderBottomColor: colors.accent }]}>
+          <Text style={[styles.headerTitle, { color: colors.text }]}>Your Journey</Text>
+          <Text style={[styles.headerSubtitle, { color: colors.textSecondary }]}>
             Every moment, memory and milestone in one place.
           </Text>
 
@@ -280,15 +275,6 @@ export default function JourneyScreen() {
             </ScrollView>
           </View>
         )}
-        </LinearGradient>
-        {/* Soft gradient shadow below header */}
-        <LinearGradient
-          colors={[colors.primary + '28', 'transparent']}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 0, y: 1 }}
-          style={styles.headerShadowFade}
-          pointerEvents="none"
-        />
       </View>
 
       <ScrollView
@@ -445,29 +431,13 @@ const styles = StyleSheet.create({
   headerWrapper: {
     zIndex: 1,
   },
-  header: {
-    paddingTop: 0,
-    paddingHorizontal: SPACING.screenH,
-    paddingBottom: 26,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.15,
-    shadowRadius: 12,
-    elevation: 8,
-  },
-  headerShadowFade: {
-    height: 18,
-    marginTop: -1,
-  },
   headerTitle: {
-    color: '#FFFFFF',
-    fontSize: 26,
+    fontSize: 32,
     fontWeight: '900',
+    letterSpacing: -0.5,
     marginBottom: 6,
-    letterSpacing: -0.3,
   },
   headerSubtitle: {
-    color: 'rgba(255,255,255,0.85)',
     fontSize: 15,
     fontWeight: '400',
     lineHeight: 22,
@@ -531,14 +501,13 @@ const styles = StyleSheet.create({
     marginBottom: 36,
   },
   sectionTitle: {
-    fontSize: 22,
-    fontWeight: '900',
+    fontSize: 24,
+    fontWeight: '800',
     marginBottom: 18,
-    letterSpacing: -0.2,
+    letterSpacing: -0.3,
   },
   placeholderCard: {
     borderRadius: RADIUS.card,
-    borderWidth: 1,
     paddingVertical: 56,
     paddingHorizontal: 28,
     alignItems: 'center',
@@ -553,25 +522,27 @@ const styles = StyleSheet.create({
   momentCard: {
     borderRadius: RADIUS.card,
     padding: 16,
-    borderWidth: 1,
-    ...SHADOW.card,
+    paddingBottom: 20,
+    ...SHADOW.subtle,
   },
   momentImage: {
     width: '100%',
-    height: 160,
+    height: 200,
     borderRadius: RADIUS.inner,
-    marginBottom: 12,
+    marginBottom: 14,
   },
   momentDate: {
-    fontSize: 12,
+    fontSize: 11,
     marginBottom: 4,
     fontWeight: '500',
-    letterSpacing: 0.3,
+    letterSpacing: 1,
+    textTransform: 'uppercase',
   },
   momentText: {
-    fontSize: 15,
+    fontSize: 16,
     fontWeight: '600',
-    lineHeight: 22,
+    lineHeight: 24,
+    letterSpacing: -0.2,
   },
   viewAllBtn: {
     marginTop: 14,
@@ -586,7 +557,6 @@ const styles = StyleSheet.create({
   },
   infoBox: {
     borderRadius: RADIUS.inner,
-    borderWidth: 1,
     padding: 18,
     marginBottom: 16,
   },
@@ -596,9 +566,8 @@ const styles = StyleSheet.create({
   },
   milestoneContainer: {
     borderRadius: RADIUS.card,
-    borderWidth: 1,
     overflow: 'hidden',
-    ...SHADOW.card,
+    ...SHADOW.subtle,
   },
   milestoneEntry: {
     flexDirection: 'row',
@@ -630,7 +599,6 @@ const styles = StyleSheet.create({
   },
   lowerInfoBox: {
     borderRadius: RADIUS.inner,
-    borderWidth: 1,
     padding: 18,
     marginBottom: 40,
   },
@@ -642,14 +610,15 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   finalTitle: {
-    fontSize: 22,
-    fontWeight: '900',
+    fontSize: 24,
+    fontWeight: '800',
     marginBottom: 12,
-    letterSpacing: -0.2,
+    letterSpacing: -0.3,
   },
   finalText: {
     fontSize: 15,
-    lineHeight: 24,
+    lineHeight: 26,
+    fontWeight: '400',
   },
   bottomSpacer: {
     height: 100,

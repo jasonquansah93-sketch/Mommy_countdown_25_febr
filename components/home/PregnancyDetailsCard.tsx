@@ -70,7 +70,7 @@ export default function PregnancyDetailsCard({ onCountdownStarted }: Props) {
         </View>
 
         {/* Card */}
-        <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.accent }]}>
+        <View style={[styles.card, { backgroundColor: colors.surface }]}>
           {/* Start date */}
           <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>
             START DATE
@@ -154,9 +154,8 @@ const styles = StyleSheet.create({
   },
   card: {
     borderRadius: RADIUS.card,
-    borderWidth: 1,
     padding: SPACING.cardPad,
-    ...SHADOW.card,
+    ...SHADOW.subtle,
   },
   fieldLabel: {
     fontSize: 11,

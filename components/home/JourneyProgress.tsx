@@ -45,7 +45,7 @@ export default function JourneyProgress() {
 
   return (
     <>
-      <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.accent }]}>
+      <View style={[styles.card, { backgroundColor: colors.surface }]}>
         <View style={styles.headerRow}>
           <Text style={[styles.label, { color: colors.textSecondary }]}>JOURNEY PROGRESS</Text>
           <Text style={[styles.percent, { color: colors.primary }]}>
@@ -112,25 +112,25 @@ const styles = StyleSheet.create({
     marginHorizontal: SPACING.screenH,
     marginTop: SPACING.cardGap,
     borderRadius: RADIUS.card,
-    paddingVertical: 20,
+    paddingVertical: 22,
     paddingHorizontal: SPACING.cardPad,
-    borderWidth: 1,
-    ...SHADOW.card,
+    ...SHADOW.subtle,
   },
   headerRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 12,
+    marginBottom: 14,
   },
   label: {
-    fontSize: 12,
-    fontWeight: '700',
-    letterSpacing: 1.5,
+    fontSize: 11,
+    fontWeight: '600',
+    letterSpacing: 2,
+    textTransform: 'uppercase',
   },
   percent: {
-    fontSize: 16,
-    fontWeight: '800',
+    fontSize: 15,
+    fontWeight: '700',
   },
   track: {
     height: 10,

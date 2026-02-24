@@ -23,7 +23,7 @@ export default function GenderSelector() {
   const selected = profile.gender ?? 'surprise';
 
   return (
-    <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.accent }]}>
+    <View style={[styles.card, { backgroundColor: colors.surface }]}>
       <Text style={[styles.title, { color: colors.text }]}>IT'S A...</Text>
       <View style={styles.row}>
         {GENDERS.map((g) => {
@@ -76,13 +76,12 @@ const styles = StyleSheet.create({
     marginTop: SPACING.cardGap,
     borderRadius: RADIUS.card,
     padding: SPACING.cardPad,
-    borderWidth: 1,
-    ...SHADOW.card,
+    ...SHADOW.subtle,
   },
   title: {
-    fontSize: 16,
-    fontWeight: '800',
-    letterSpacing: 1,
+    fontSize: 15,
+    fontWeight: '700',
+    letterSpacing: 0.3,
     marginBottom: 16,
   },
   row: {

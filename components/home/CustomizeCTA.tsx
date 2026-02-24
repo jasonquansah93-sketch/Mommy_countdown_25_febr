@@ -10,15 +10,7 @@ export default function CustomizeCTA() {
   const router = useRouter();
 
   return (
-    <View
-      style={[
-        styles.card,
-        {
-          backgroundColor: colors.surface,
-          borderColor: colors.accent,
-        },
-      ]}
-    >
+    <View style={[styles.card, { backgroundColor: colors.surface }]}>
       <Text style={[styles.title, { color: colors.text }]}>MAKE IT TRULY YOURS</Text>
       <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
         Personalize your countdown with fonts, colors, and photos
@@ -40,13 +32,12 @@ const styles = StyleSheet.create({
     marginBottom: 100,
     borderRadius: RADIUS.card,
     padding: SPACING.cardPad,
-    borderWidth: 1,
-    ...SHADOW.card,
+    ...SHADOW.subtle,
   },
   title: {
     fontSize: 18,
-    fontWeight: '900',
-    letterSpacing: 0.5,
+    fontWeight: '800',
+    letterSpacing: -0.2,
     marginBottom: 8,
   },
   subtitle: {
