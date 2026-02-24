@@ -12,6 +12,7 @@ import { useDesign } from '../../context/DesignContext';
 import { formatDateShort } from '../../utils/date';
 import GradientButton from './GradientButton';
 import DatePickerModal from '../DatePickerModal';
+import { SHADOW, RADIUS, SPACING } from '../../constants/tokens';
 
 interface Props {
   onCountdownStarted?: () => void;
@@ -132,8 +133,8 @@ export default function PregnancyDetailsCard({ onCountdownStarted }: Props) {
 
 const styles = StyleSheet.create({
   container: {
-    marginTop: 24,
-    marginHorizontal: 16,
+    marginTop: SPACING.cardGap,
+    marginHorizontal: SPACING.screenH,
   },
   sectionHeader: {
     flexDirection: 'row',
@@ -142,31 +143,34 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 18,
-    fontWeight: '700',
+    fontWeight: '800',
     marginRight: 12,
+    letterSpacing: 0.2,
   },
   headerLine: {
     flex: 1,
-    height: 1,
+    height: 1.5,
+    borderRadius: 1,
   },
   card: {
-    borderRadius: 16,
+    borderRadius: RADIUS.card,
     borderWidth: 1,
-    padding: 20,
+    padding: SPACING.cardPad,
+    ...SHADOW.card,
   },
   fieldLabel: {
     fontSize: 11,
     fontWeight: '700',
-    letterSpacing: 0.5,
+    letterSpacing: 1,
     marginBottom: 6,
     marginTop: 4,
   },
   fieldLabelPink: {
     fontSize: 11,
     fontWeight: '700',
-    letterSpacing: 0.5,
+    letterSpacing: 1,
     marginBottom: 6,
-    marginTop: 16,
+    marginTop: 18,
   },
   fieldHint: {
     fontWeight: '400',
@@ -177,15 +181,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     borderWidth: 1.5,
-    borderRadius: 12,
-    paddingVertical: 14,
-    paddingHorizontal: 16,
+    borderRadius: RADIUS.inner,
+    paddingVertical: 16,
+    paddingHorizontal: 18,
   },
   fieldValue: {
-    fontSize: 16,
-    fontWeight: '500',
+    fontSize: 17,
+    fontWeight: '600',
   },
   button: {
-    marginTop: 20,
+    marginTop: 24,
   },
 });

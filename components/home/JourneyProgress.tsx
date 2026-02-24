@@ -9,6 +9,7 @@ import { useProfile } from '../../context/ProfileContext';
 import { useDesign } from '../../context/DesignContext';
 import { getJourneyProgress, formatDateLabel } from '../../utils/date';
 import DatePickerModal from '../DatePickerModal';
+import { SHADOW, RADIUS, SPACING } from '../../constants/tokens';
 
 export default function JourneyProgress() {
   const { profile, updateProfile } = useProfile();
@@ -42,54 +43,56 @@ export default function JourneyProgress() {
     setEditingDate(null);
   };
 
-  // Before countdown started, show placeholder state
-  if (!countdownStarted) {
-    return (
-      <View style={styles.container}>
-        <View style={styles.headerRow}>
-          <Text style={[styles.label, { color: colors.text }]}>JOURNEY PROGRESS</Text>
-          <Text style={[styles.percent, { color: colors.textSecondary }]}>--%</Text>
-        </View>
-        <View style={[styles.track, { backgroundColor: colors.accent }]}>
-          <View style={[styles.fill, { backgroundColor: colors.primary, width: '0%' }]} />
-        </View>
-        <View style={styles.dateRow}>
-          <Text style={[styles.dateTextPlaceholder, { color: colors.textSecondary }]}>
-            Start: --
-          </Text>
-          <Text style={[styles.dateTextPlaceholder, { color: colors.textSecondary }]}>
-            Due: --
-          </Text>
-        </View>
-      </View>
-    );
-  }
-
   return (
     <>
-      <View style={styles.container}>
+      <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.accent }]}>
         <View style={styles.headerRow}>
-          <Text style={[styles.label, { color: colors.text }]}>JOURNEY PROGRESS</Text>
-          <Text style={[styles.percent, { color: colors.primary }]}>{percent}%</Text>
+          <Text style={[styles.label, { color: colors.textSecondary }]}>JOURNEY PROGRESS</Text>
+          <Text style={[styles.percent, { color: colors.primary }]}>
+            {countdownStarted ? `${percent}%` : '--%'}
+          </Text>
         </View>
+
+        {/* Progress track */}
         <View style={[styles.track, { backgroundColor: colors.accent }]}>
-          <View style={[styles.fill, { backgroundColor: colors.primary, width: `${percent}%` }]} />
+          <View
+            style={[
+              styles.fill,
+              {
+                backgroundColor: colors.primary,
+                width: countdownStarted ? `${percent}%` : '0%',
+              },
+            ]}
+          />
         </View>
+
         <View style={styles.dateRow}>
-          <TouchableOpacity onPress={openStartPicker} activeOpacity={0.6}>
-            <Text style={[styles.dateText, { color: colors.textSecondary }]}>
-              Start: {formatDateLabel(profile.startDate)}
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity onPress={openDuePicker} activeOpacity={0.6}>
-            <Text style={[styles.dateText, { color: colors.textSecondary }]}>
-              Due: {formatDateLabel(profile.dueDate)}
-            </Text>
-          </TouchableOpacity>
+          {countdownStarted ? (
+            <>
+              <TouchableOpacity onPress={openStartPicker} activeOpacity={0.6}>
+                <Text style={[styles.dateText, { color: colors.textSecondary }]}>
+                  Start: {formatDateLabel(profile.startDate)}
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity onPress={openDuePicker} activeOpacity={0.6}>
+                <Text style={[styles.dateText, { color: colors.textSecondary }]}>
+                  Due: {formatDateLabel(profile.dueDate)}
+                </Text>
+              </TouchableOpacity>
+            </>
+          ) : (
+            <>
+              <Text style={[styles.dateTextPlaceholder, { color: colors.textSecondary }]}>
+                Start: --
+              </Text>
+              <Text style={[styles.dateTextPlaceholder, { color: colors.textSecondary }]}>
+                Due: --
+              </Text>
+            </>
+          )}
         </View>
       </View>
 
-      {/* Date picker modal - using robust component for real device compatibility */}
       <DatePickerModal
         visible={editingDate !== null}
         title={editingDate === 'start' ? 'Edit Start Date' : 'Edit Due Date'}
@@ -105,24 +108,29 @@ export default function JourneyProgress() {
 }
 
 const styles = StyleSheet.create({
-  container: {
-    marginHorizontal: 16,
-    marginTop: 20,
+  card: {
+    marginHorizontal: SPACING.screenH,
+    marginTop: SPACING.cardGap,
+    borderRadius: RADIUS.card,
+    paddingVertical: 20,
+    paddingHorizontal: SPACING.cardPad,
+    borderWidth: 1,
+    ...SHADOW.card,
   },
   headerRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 8,
+    marginBottom: 12,
   },
   label: {
-    fontSize: 13,
+    fontSize: 12,
     fontWeight: '700',
-    letterSpacing: 1,
+    letterSpacing: 1.5,
   },
   percent: {
-    fontSize: 15,
-    fontWeight: '700',
+    fontSize: 16,
+    fontWeight: '800',
   },
   track: {
     height: 10,
@@ -136,7 +144,7 @@ const styles = StyleSheet.create({
   dateRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: 6,
+    marginTop: 10,
   },
   dateText: {
     fontSize: 12,

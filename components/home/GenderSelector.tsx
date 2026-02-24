@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useProfile } from '../../context/ProfileContext';
 import { useDesign } from '../../context/DesignContext';
+import { SHADOW, RADIUS, SPACING } from '../../constants/tokens';
 
 const GENDERS: {
   key: 'boy' | 'girl' | 'surprise';
@@ -22,7 +23,7 @@ export default function GenderSelector() {
   const selected = profile.gender ?? 'surprise';
 
   return (
-    <View style={[styles.card, { backgroundColor: colors.surface }]}>
+    <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.accent }]}>
       <Text style={[styles.title, { color: colors.text }]}>IT'S A...</Text>
       <View style={styles.row}>
         {GENDERS.map((g) => {
@@ -34,8 +35,15 @@ export default function GenderSelector() {
                 styles.option,
                 {
                   borderColor: isSelected ? g.selectedBorder : colors.accent,
-                  backgroundColor: isSelected ? g.selectedBg : colors.surface,
+                  backgroundColor: isSelected ? g.selectedBg : colors.background,
                   borderWidth: isSelected ? 2.5 : 1.5,
+                },
+                isSelected && {
+                  shadowColor: g.selectedBorder,
+                  shadowOffset: { width: 0, height: 4 },
+                  shadowOpacity: 0.25,
+                  shadowRadius: 8,
+                  elevation: 4,
                 },
               ]}
               onPress={() => updateProfile({ gender: g.key })}
@@ -43,7 +51,7 @@ export default function GenderSelector() {
             >
               <Ionicons
                 name={g.icon}
-                size={28}
+                size={30}
                 color={isSelected ? g.selectedBorder : colors.textSecondary}
               />
               <Text
@@ -64,21 +72,18 @@ export default function GenderSelector() {
 
 const styles = StyleSheet.create({
   card: {
-    marginHorizontal: 16,
-    marginTop: 20,
-    borderRadius: 16,
-    padding: 20,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.06,
-    shadowRadius: 4,
-    elevation: 2,
+    marginHorizontal: SPACING.screenH,
+    marginTop: SPACING.cardGap,
+    borderRadius: RADIUS.card,
+    padding: SPACING.cardPad,
+    borderWidth: 1,
+    ...SHADOW.card,
   },
   title: {
-    fontSize: 15,
-    fontWeight: '700',
-    letterSpacing: 0.5,
-    marginBottom: 14,
+    fontSize: 16,
+    fontWeight: '800',
+    letterSpacing: 1,
+    marginBottom: 16,
   },
   row: {
     flexDirection: 'row',
@@ -88,14 +93,14 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 18,
-    borderRadius: 14,
+    paddingVertical: 20,
+    borderRadius: RADIUS.inner,
     marginHorizontal: 4,
   },
   optionLabel: {
-    fontSize: 12,
-    fontWeight: '700',
-    letterSpacing: 1,
-    marginTop: 6,
+    fontSize: 11,
+    fontWeight: '800',
+    letterSpacing: 1.2,
+    marginTop: 8,
   },
 });

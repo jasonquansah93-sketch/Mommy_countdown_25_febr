@@ -3,13 +3,22 @@ import { View, Text, StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useDesign } from '../../context/DesignContext';
 import GradientButton from './GradientButton';
+import { SHADOW, RADIUS, SPACING } from '../../constants/tokens';
 
 export default function CustomizeCTA() {
   const { colors } = useDesign();
   const router = useRouter();
 
   return (
-    <View style={[styles.card, { backgroundColor: colors.surface }]}>
+    <View
+      style={[
+        styles.card,
+        {
+          backgroundColor: colors.surface,
+          borderColor: colors.accent,
+        },
+      ]}
+    >
       <Text style={[styles.title, { color: colors.text }]}>MAKE IT TRULY YOURS</Text>
       <Text style={[styles.subtitle, { color: colors.textSecondary }]}>
         Personalize your countdown with fonts, colors, and photos
@@ -26,27 +35,24 @@ export default function CustomizeCTA() {
 
 const styles = StyleSheet.create({
   card: {
-    marginHorizontal: 16,
-    marginTop: 20,
+    marginHorizontal: SPACING.screenH,
+    marginTop: SPACING.cardGap,
     marginBottom: 100,
-    borderRadius: 16,
-    padding: 24,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.06,
-    shadowRadius: 4,
-    elevation: 2,
+    borderRadius: RADIUS.card,
+    padding: SPACING.cardPad,
+    borderWidth: 1,
+    ...SHADOW.card,
   },
   title: {
-    fontSize: 17,
-    fontWeight: '800',
+    fontSize: 18,
+    fontWeight: '900',
     letterSpacing: 0.5,
-    marginBottom: 6,
+    marginBottom: 8,
   },
   subtitle: {
     fontSize: 14,
-    lineHeight: 20,
-    marginBottom: 18,
+    lineHeight: 22,
+    marginBottom: 22,
   },
   button: {
     width: '100%',

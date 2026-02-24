@@ -3,7 +3,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import { useProfile } from '../../context/ProfileContext';
 import { useDesign } from '../../context/DesignContext';
 import { getDaysRemaining } from '../../utils/date';
-import { SHADOW, RADIUS } from '../../constants/tokens';
+import { SHADOW, RADIUS, SPACING } from '../../constants/tokens';
 
 export default function TimeRemainingCard() {
   const { profile } = useProfile();
@@ -12,16 +12,25 @@ export default function TimeRemainingCard() {
   const daysLeft = getDaysRemaining(profile.dueDate);
 
   return (
-    <View style={[styles.card, { backgroundColor: colors.surface }]}>
-      <Text style={[styles.label, { color: colors.text }]}>TIME REMAINING</Text>
+    <View
+      style={[
+        styles.card,
+        {
+          backgroundColor: colors.surface,
+          borderColor: colors.accent,
+        },
+      ]}
+    >
+      <Text style={[styles.label, { color: colors.textSecondary }]}>TIME REMAINING</Text>
       {countdownStarted ? (
         <>
           <Text style={[styles.number, { color: colors.primary }]}>{daysLeft}</Text>
           <Text style={[styles.unit, { color: colors.text }]}>DAYS</Text>
+          <View style={[styles.accentBar, { backgroundColor: colors.primary }]} />
         </>
       ) : (
         <>
-          <Text style={[styles.placeholder, { color: colors.textSecondary }]}>--</Text>
+          <Text style={[styles.placeholder, { color: colors.accent }]}>--</Text>
           <Text style={[styles.placeholderHint, { color: colors.textSecondary }]}>
             Start your countdown to see
           </Text>
@@ -33,36 +42,47 @@ export default function TimeRemainingCard() {
 
 const styles = StyleSheet.create({
   card: {
-    marginHorizontal: 16,
+    marginHorizontal: SPACING.screenH,
     marginTop: 16,
     borderRadius: RADIUS.card,
-    paddingVertical: 28,
-    paddingHorizontal: 20,
+    paddingVertical: 32,
+    paddingHorizontal: 24,
     alignItems: 'center',
-    ...SHADOW.card,
+    borderWidth: 1,
+    ...SHADOW.elevated,
   },
   label: {
-    fontSize: 14,
+    fontSize: 13,
     fontWeight: '700',
-    letterSpacing: 1.5,
+    letterSpacing: 2,
     marginBottom: 8,
+    textTransform: 'uppercase',
   },
   number: {
-    fontSize: 72,
-    fontWeight: '800',
+    fontSize: 88,
+    fontWeight: '900',
     fontVariant: ['tabular-nums'],
-    lineHeight: 80,
+    lineHeight: 96,
+    letterSpacing: -2,
   },
   unit: {
-    fontSize: 16,
-    fontWeight: '600',
-    letterSpacing: 2,
+    fontSize: 18,
+    fontWeight: '700',
+    letterSpacing: 3,
     marginTop: 4,
   },
+  accentBar: {
+    width: 40,
+    height: 3,
+    borderRadius: 2,
+    marginTop: 16,
+    opacity: 0.5,
+  },
   placeholder: {
-    fontSize: 72,
-    fontWeight: '800',
-    lineHeight: 80,
+    fontSize: 88,
+    fontWeight: '900',
+    lineHeight: 96,
+    opacity: 0.3,
   },
   placeholderHint: {
     fontSize: 14,
