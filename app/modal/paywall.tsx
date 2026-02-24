@@ -14,6 +14,8 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { usePremium } from '../../context/PremiumContext';
 import { useDesign } from '../../context/DesignContext';
+import { GRADIENT } from '../../constants/tokens';
+import { useReducedMotion } from '../../utils/motion';
 
 const HIGHLIGHTS = [
   {
@@ -38,17 +40,19 @@ export default function PaywallScreen() {
   const insets = useSafeAreaInsets();
   const { isPremium, togglePremium } = usePremium();
   const { colors } = useDesign();
+  const reducedMotion = useReducedMotion();
 
-  // subtle fade-in for the hero block
-  const heroOpacity = useRef(new Animated.Value(0)).current;
-  const heroTranslate = useRef(new Animated.Value(24)).current;
+  // Hero fade-in — skipped when Reduce Motion is enabled
+  const heroOpacity = useRef(new Animated.Value(reducedMotion ? 1 : 0)).current;
+  const heroTranslate = useRef(new Animated.Value(reducedMotion ? 0 : 24)).current;
 
   useEffect(() => {
+    if (reducedMotion) return;
     Animated.parallel([
       Animated.timing(heroOpacity, { toValue: 1, duration: 600, useNativeDriver: true }),
       Animated.timing(heroTranslate, { toValue: 0, duration: 600, useNativeDriver: true }),
     ]).start();
-  }, []);
+  }, [reducedMotion]);
 
   // If already premium after activating, auto-close
   useEffect(() => {
@@ -72,7 +76,7 @@ export default function PaywallScreen() {
   return (
     <View style={styles.root}>
       <LinearGradient
-        colors={['#1a0829', '#3b0f6e', '#6a1b9a']}
+        colors={GRADIENT.cinematic}
         start={{ x: 0.1, y: 0 }}
         end={{ x: 0.9, y: 1 }}
         style={StyleSheet.absoluteFill}
@@ -171,7 +175,7 @@ export default function PaywallScreen() {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: '#1a0829',
+    backgroundColor: GRADIENT.cinematic[0],
   },
   closeBtn: {
     position: 'absolute',

@@ -14,6 +14,7 @@
 import React from 'react';
 import { View, StyleSheet, ImageBackground, Platform } from 'react-native';
 import { DesignSettings } from '../../types';
+import { SHADOW, RADIUS } from '../../constants/tokens';
 
 const DEFAULT_BG = require('../../assets/baby-bg.png');
 
@@ -91,18 +92,14 @@ export default function CountdownCardBackground({
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: 20,
+    borderRadius: RADIUS.card,
     overflow: 'hidden',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.12,
-    shadowRadius: 12,
-    elevation: 6,
+    ...SHADOW.card,
   },
   fill: {
     width: '100%',
   },
   bgImage: {
-    borderRadius: 20,
+    borderRadius: RADIUS.card,
   },
 });

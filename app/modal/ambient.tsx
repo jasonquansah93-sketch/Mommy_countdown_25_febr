@@ -14,6 +14,7 @@ import { useDesign } from '../../context/DesignContext';
 import { useProfile } from '../../context/ProfileContext';
 import { usePremium } from '../../context/PremiumContext';
 import { getDaysRemaining } from '../../utils/date';
+import { useReducedMotion } from '../../utils/motion';
 import { Ionicons } from '@expo/vector-icons';
 
 const DEFAULT_BG = require('../../assets/baby-bg.png');
@@ -21,9 +22,10 @@ const DEFAULT_BG = require('../../assets/baby-bg.png');
 export default function AmbientScreen() {
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { design, colors } = useDesign();
+  const { design } = useDesign();
   const { profile } = useProfile();
   const { isPremium } = usePremium();
+  const reducedMotion = useReducedMotion();
 
   // Gate: redirect non-premium users to paywall
   useEffect(() => {
@@ -34,24 +36,42 @@ export default function AmbientScreen() {
 
   const daysLeft = getDaysRemaining(profile.dueDate);
 
-  // Gentle slow pulse animation
-  const pulse = useRef(new Animated.Value(0.85)).current;
+  // ── Mount animation: scale + fade (Premium cinematic entry, 300ms) ───────
+  const mountOpacity = useRef(new Animated.Value(reducedMotion ? 1 : 0)).current;
+  const mountScale = useRef(new Animated.Value(reducedMotion ? 1 : 1.08)).current;
+
   useEffect(() => {
+    if (reducedMotion) return;
+    Animated.parallel([
+      Animated.timing(mountOpacity, { toValue: 1, duration: 300, useNativeDriver: true }),
+      Animated.timing(mountScale, { toValue: 1, duration: 300, useNativeDriver: true }),
+    ]).start();
+  }, [reducedMotion]);
+
+  // ── Slow pulse animation on the days number ──────────────────────────────
+  const pulse = useRef(new Animated.Value(reducedMotion ? 1 : 0.88)).current;
+
+  useEffect(() => {
+    if (reducedMotion) return;
     Animated.loop(
       Animated.sequence([
         Animated.timing(pulse, { toValue: 1, duration: 4000, useNativeDriver: true }),
-        Animated.timing(pulse, { toValue: 0.85, duration: 4000, useNativeDriver: true }),
+        Animated.timing(pulse, { toValue: 0.88, duration: 4000, useNativeDriver: true }),
       ])
     ).start();
-  }, []);
+  }, [reducedMotion]);
 
   const bgSource = design.backgroundPhoto ? { uri: design.backgroundPhoto } : DEFAULT_BG;
-  const textColor = '#FFFFFF';
 
   if (!isPremium) return null;
 
   return (
-    <View style={styles.root}>
+    <Animated.View
+      style={[
+        styles.root,
+        { opacity: mountOpacity, transform: [{ scale: mountScale }] },
+      ]}
+    >
       <StatusBar hidden />
 
       <ImageBackground
@@ -60,11 +80,11 @@ export default function AmbientScreen() {
         resizeMode="cover"
         blurRadius={design.blur ?? 0}
       >
-        {/* Dark veil for readability */}
+        {/* Dark cinematic veil */}
         <View style={[StyleSheet.absoluteFill, styles.veil]} />
       </ImageBackground>
 
-      {/* Close tap — entire screen edge */}
+      {/* Close button */}
       <TouchableOpacity
         style={[styles.closeZone, { top: insets.top + 12, right: 20 }]}
         onPress={() => router.back()}
@@ -75,24 +95,25 @@ export default function AmbientScreen() {
 
       {/* Centered countdown */}
       <View style={styles.center} pointerEvents="none">
-        <Animated.Text style={[styles.daysNumber, { color: textColor, transform: [{ scale: pulse }] }]}>
+        <Animated.Text
+          style={[
+            styles.daysNumber,
+            { transform: [{ scale: reducedMotion ? 1 : pulse }] },
+          ]}
+        >
           {daysLeft}
         </Animated.Text>
-        <Text style={[styles.daysLabel, { color: 'rgba(255,255,255,0.6)' }]}>
-          DAYS TO GO
-        </Text>
+        <Text style={styles.daysLabel}>DAYS TO GO</Text>
         {profile.name ? (
-          <Text style={[styles.babyName, { color: 'rgba(255,255,255,0.45)' }]}>
-            {profile.name}
-          </Text>
+          <Text style={styles.babyName}>{profile.name}</Text>
         ) : null}
       </View>
 
-      {/* Hint */}
+      {/* Tap hint */}
       <Text style={[styles.hint, { bottom: insets.bottom + 20 }]}>
         Tap to close
       </Text>
-    </View>
+    </Animated.View>
   );
 }
 
@@ -117,6 +138,7 @@ const styles = StyleSheet.create({
     fontSize: 120,
     fontWeight: '800',
     lineHeight: 130,
+    color: '#FFFFFF',
     textShadowColor: 'rgba(0,0,0,0.5)',
     textShadowOffset: { width: 0, height: 2 },
     textShadowRadius: 12,
@@ -126,12 +148,14 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     letterSpacing: 6,
     marginTop: 8,
+    color: 'rgba(255,255,255,0.6)',
   },
   babyName: {
     fontSize: 22,
     fontWeight: '400',
     letterSpacing: 2,
     marginTop: 16,
+    color: 'rgba(255,255,255,0.45)',
   },
   hint: {
     position: 'absolute',

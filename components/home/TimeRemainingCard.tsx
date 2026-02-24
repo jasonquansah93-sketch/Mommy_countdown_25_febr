@@ -3,6 +3,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import { useProfile } from '../../context/ProfileContext';
 import { useDesign } from '../../context/DesignContext';
 import { getDaysRemaining } from '../../utils/date';
+import { SHADOW, RADIUS } from '../../constants/tokens';
 
 export default function TimeRemainingCard() {
   const { profile } = useProfile();
@@ -34,15 +35,11 @@ const styles = StyleSheet.create({
   card: {
     marginHorizontal: 16,
     marginTop: 16,
-    borderRadius: 20,
+    borderRadius: RADIUS.card,
     paddingVertical: 28,
     paddingHorizontal: 20,
     alignItems: 'center',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
-    elevation: 3,
+    ...SHADOW.card,
   },
   label: {
     fontSize: 14,
