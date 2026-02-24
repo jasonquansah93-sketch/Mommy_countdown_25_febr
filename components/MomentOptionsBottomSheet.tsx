@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDesign } from '../context/DesignContext';
+import { useReducedMotion } from '../utils/motion';
 
 const BORDER_COLOR = '#E5E5E5';
 const CORNER_RADIUS = 12;
@@ -30,11 +31,19 @@ export default function MomentOptionsBottomSheet({
 }: MomentOptionsBottomSheetProps) {
   const { colors } = useDesign();
   const insets = useSafeAreaInsets();
-  const slideAnim = React.useRef(new Animated.Value(300)).current;
+  const reducedMotion = useReducedMotion();
+
+  // When reduced motion is on, skip slide animation and go straight to final value
+  const slideAnim = React.useRef(new Animated.Value(reducedMotion ? 0 : 300)).current;
   const backdropAnim = React.useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     if (visible) {
+      if (reducedMotion) {
+        slideAnim.setValue(0);
+        backdropAnim.setValue(1);
+        return;
+      }
       Animated.parallel([
         Animated.spring(slideAnim, {
           toValue: 0,
@@ -49,6 +58,11 @@ export default function MomentOptionsBottomSheet({
         }),
       ]).start();
     } else {
+      if (reducedMotion) {
+        slideAnim.setValue(300);
+        backdropAnim.setValue(0);
+        return;
+      }
       Animated.parallel([
         Animated.timing(slideAnim, {
           toValue: 300,
@@ -62,7 +76,7 @@ export default function MomentOptionsBottomSheet({
         }),
       ]).start();
     }
-  }, [visible, slideAnim, backdropAnim]);
+  }, [visible, slideAnim, backdropAnim, reducedMotion]);
 
   const backdropOpacity = backdropAnim.interpolate({
     inputRange: [0, 1],
