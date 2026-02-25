@@ -10,11 +10,10 @@ const GENDERS: {
   label: string;
   icon: keyof typeof Ionicons.glyphMap;
   selectedBorder: string;
-  selectedBg: string;
 }[] = [
-  { key: 'boy', label: 'BOY', icon: 'male', selectedBorder: '#4FC3F7', selectedBg: '#E3F2FD' },
-  { key: 'girl', label: 'GIRL', icon: 'female', selectedBorder: '#E91E8C', selectedBg: '#FCE4EC' },
-  { key: 'surprise', label: 'SURPRISE', icon: 'gift', selectedBorder: '#E91E8C', selectedBg: '#FCE4EC' },
+  { key: 'boy', label: 'BOY', icon: 'male', selectedBorder: '#4FC3F7' },
+  { key: 'girl', label: 'GIRL', icon: 'female', selectedBorder: '#E07090' },
+  { key: 'surprise', label: 'SURPRISE', icon: 'gift', selectedBorder: '#E07090' },
 ];
 
 export default function GenderSelector() {
@@ -35,15 +34,15 @@ export default function GenderSelector() {
                 styles.option,
                 {
                   borderColor: isSelected ? g.selectedBorder : colors.accent,
-                  backgroundColor: isSelected ? g.selectedBg : colors.background,
-                  borderWidth: isSelected ? 2.5 : 1.5,
+                  backgroundColor: isSelected ? g.selectedBorder + '18' : colors.surface,
+                  borderWidth: isSelected ? 2 : 1,
                 },
                 isSelected && {
                   shadowColor: g.selectedBorder,
                   shadowOffset: { width: 0, height: 4 },
-                  shadowOpacity: 0.25,
-                  shadowRadius: 8,
-                  elevation: 4,
+                  shadowOpacity: 0.35,
+                  shadowRadius: 10,
+                  elevation: 5,
                 },
               ]}
               onPress={() => updateProfile({ gender: g.key })}

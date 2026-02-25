@@ -90,7 +90,7 @@ export default function HeroCountdownCard({ onScrollToDetails }: Props) {
         {/* Top row: gender badge + premium + edit */}
         <View style={styles.topRow}>
           {showGenderBadge && (
-            <View style={styles.genderBadge}>
+            <View style={[styles.genderBadge, { backgroundColor: colors.surface + 'CC' }]}>
               <Text style={[styles.genderText, { color: badgeTextColor, fontFamily: displayFont }]}>
                 {genderLabel}
               </Text>
@@ -98,13 +98,13 @@ export default function HeroCountdownCard({ onScrollToDetails }: Props) {
           )}
           <View style={styles.topRight}>
             {isPremium === true && (
-              <View style={styles.premiumBadge}>
+              <View style={[styles.premiumBadge, { backgroundColor: colors.surface + 'CC' }]}>
                 <Ionicons name="star" size={12} color={colors.primary} />
                 <Text style={[styles.premiumText, { color: colors.primary }]}>Premium</Text>
               </View>
             )}
             <TouchableOpacity
-              style={[styles.editCircle, { backgroundColor: '#FFFFFF' }]}
+              style={[styles.editCircle, { backgroundColor: colors.surface + 'CC' }]}
               onPress={() => router.push('/(tabs)/design')}
               activeOpacity={0.7}
             >
@@ -346,7 +346,6 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     letterSpacing: 1,
     marginTop: 2,
-    color: '#888',
   },
   countdownTouchable: {
     alignItems: 'center',
@@ -386,6 +385,5 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     letterSpacing: 1,
     marginTop: 2,
-    color: '#AAA',
   },
 });

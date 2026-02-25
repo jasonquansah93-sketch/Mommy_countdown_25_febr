@@ -114,14 +114,14 @@ export default function DesignPreview() {
             activeOpacity={1}
             onPress={handleEditDone}
           />
-          <View style={styles.modalCard}>
-            <Text style={styles.modalTitle}>Edit Headline</Text>
+          <View style={[styles.modalCard, { backgroundColor: colors.surface }]}>
+            <Text style={[styles.modalTitle, { color: colors.text }]}>Edit Headline</Text>
             <TextInput
-              style={[styles.textInput, { fontFamily: displayFont }]}
+              style={[styles.textInput, { fontFamily: displayFont, color: colors.text, borderColor: colors.accent, backgroundColor: colors.background }]}
               value={tempText}
               onChangeText={setTempText}
               placeholder="Enter headline text..."
-              placeholderTextColor="#AAA"
+              placeholderTextColor={colors.textSecondary}
               autoFocus
               selectTextOnFocus
               returnKeyType="done"

@@ -13,7 +13,6 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { useProfile } from '../../context/ProfileContext';
 import { useDesign } from '../../context/DesignContext';
@@ -71,19 +70,20 @@ interface ActiveRowProps {
   onPress: () => void;
 }
 function ActiveRow({ iconName, iconBg, iconColor, label, value, isLast, onPress }: ActiveRowProps) {
+  const { colors } = useDesign();
   return (
     <TouchableOpacity
-      style={[styles.listRow, !isLast && styles.listRowBorder]}
+      style={[styles.listRow, !isLast && { borderBottomWidth: 1, borderBottomColor: colors.accent }]}
       activeOpacity={0.6}
       onPress={onPress}
     >
       <View style={[styles.rowIconCircle, { backgroundColor: iconBg }]}>
         <Ionicons name={iconName} size={18} color={iconColor} />
       </View>
-      <Text style={styles.rowLabel}>{label}</Text>
+      <Text style={[styles.rowLabel, { color: colors.text }]}>{label}</Text>
       <View style={styles.rowRight}>
-        {value ? <Text style={styles.rowValue}>{value}</Text> : null}
-        <Ionicons name="chevron-forward" size={16} color="#CCCCCC" style={{ marginLeft: 4 }} />
+        {value ? <Text style={[styles.rowValue, { color: colors.textSecondary }]}>{value}</Text> : null}
+        <Ionicons name="chevron-forward" size={16} color={colors.accent} style={{ marginLeft: 4 }} />
       </View>
     </TouchableOpacity>
   );
@@ -98,16 +98,16 @@ interface DisabledRowProps {
   isLast: boolean;
 }
 function DisabledRow({ iconName, iconBg, iconColor, label, value, isLast }: DisabledRowProps) {
+  const { colors } = useDesign();
   return (
-    <View style={[styles.listRow, !isLast && styles.listRowBorder]}>
+    <View style={[styles.listRow, !isLast && { borderBottomWidth: 1, borderBottomColor: colors.accent }]}>
       <View style={[styles.rowIconCircle, { backgroundColor: iconBg }]}>
         <Ionicons name={iconName} size={18} color={iconColor} />
       </View>
-      <Text style={styles.rowLabel}>{label}</Text>
+      <Text style={[styles.rowLabel, { color: colors.text }]}>{label}</Text>
       <View style={styles.rowRight}>
-        {value ? <Text style={styles.rowValue}>{value}</Text> : null}
-        {/* Disabled chevron — dimmed to signal non-interactive */}
-        <Ionicons name="chevron-forward" size={16} color="#E0E0E0" style={{ marginLeft: 4, opacity: 0.4 }} />
+        {value ? <Text style={[styles.rowValue, { color: colors.textSecondary }]}>{value}</Text> : null}
+        <Ionicons name="chevron-forward" size={16} color={colors.accent} style={{ marginLeft: 4, opacity: 0.5 }} />
       </View>
     </View>
   );
@@ -130,22 +130,22 @@ function ReminderRow({
   value, onToggle, isLast,
   accentColor,
 }: ReminderRowProps) {
+  const { colors } = useDesign();
   return (
-    <View style={[styles.listRow, !isLast && styles.listRowBorder]}>
+    <View style={[styles.listRow, !isLast && { borderBottomWidth: 1, borderBottomColor: colors.accent }]}>
       <View style={[styles.rowIconCircle, { backgroundColor: iconBg }]}>
         <Ionicons name={iconName} size={18} color={iconColor} />
       </View>
       <View style={styles.reminderText}>
-        <Text style={styles.reminderTitle}>{title}</Text>
-        <Text style={styles.reminderSubtitle}>{subtitle}</Text>
+        <Text style={[styles.reminderTitle, { color: colors.text }]}>{title}</Text>
+        <Text style={[styles.reminderSubtitle, { color: colors.textSecondary }]}>{subtitle}</Text>
       </View>
-      {/* Toggle: full-opacity accent on ON track, always white thumb for contrast */}
       <Switch
         value={value}
         onValueChange={onToggle}
-        trackColor={{ false: '#D1D1D6', true: accentColor }}
+        trackColor={{ false: colors.accent, true: accentColor }}
         thumbColor="#FFFFFF"
-        ios_backgroundColor="#D1D1D6"
+        ios_backgroundColor={colors.accent}
       />
     </View>
   );
@@ -241,12 +241,12 @@ export default function ProfileScreen() {
         {/* ── Header ──────────────────────────────────────────────────────── */}
         <View style={styles.header}>
           <View>
-            <Text style={styles.headerTitle}>Profile</Text>
-            <Text style={styles.headerSubtitle}>Your baby &amp; preferences</Text>
+            <Text style={[styles.headerTitle, { color: colors.text }]}>Profile</Text>
+            <Text style={[styles.headerSubtitle, { color: colors.textSecondary }]}>Your baby &amp; preferences</Text>
           </View>
           {/* Edit button — opens Baby Name edit only */}
           <TouchableOpacity
-            style={[styles.editBtn, { borderColor: colors.accent }]}
+            style={[styles.editBtn, { borderColor: colors.accent, backgroundColor: colors.surface }]}
             onPress={openNameEdit}
             activeOpacity={0.7}
           >
@@ -255,62 +255,53 @@ export default function ProfileScreen() {
         </View>
 
         {/* ── Profile Card ─────────────────────────────────────────────────── */}
-        <View style={styles.profileCard}>
-          {/* Name — tap to edit */}
+        <View style={[styles.profileCard, { backgroundColor: colors.surface }]}>
           <TouchableOpacity onPress={openNameEdit} activeOpacity={0.7}>
-            <Text style={styles.profileName}>{babyName}</Text>
+            <Text style={[styles.profileName, { color: colors.text }]}>{babyName}</Text>
           </TouchableOpacity>
-
-          {/* Due date pill — color from theme, read-only */}
           <View style={[styles.duePill, { backgroundColor: pillBg }]}>
             <Ionicons name="calendar-outline" size={11} color="#FFFFFF" style={{ marginRight: 5 }} />
             <Text style={styles.duePillText}>{dueDatePillText}</Text>
           </View>
-
-          {/* Divider */}
-          <View style={styles.cardDivider} />
-
-          {/* Stats row: Gender + Days Left only */}
+          <View style={[styles.cardDivider, { backgroundColor: colors.accent }]} />
           <View style={styles.statsRow}>
             {profile.gender != null ? (
               <>
                 <View style={styles.statCol}>
                   <Text style={[styles.statSymbol, { color: genderColor }]}>{genderSymbol}</Text>
-                  <Text style={styles.statLabel}>{genderLabel}</Text>
+                  <Text style={[styles.statLabel, { color: colors.textSecondary }]}>{genderLabel}</Text>
                 </View>
-                <View style={styles.statSep} />
+                <View style={[styles.statSep, { backgroundColor: colors.accent }]} />
                 <View style={styles.statCol}>
-                  <Text style={styles.statNumber}>{daysLeft}</Text>
-                  <Text style={styles.statLabel}>DAYS LEFT</Text>
+                  <Text style={[styles.statNumber, { color: colors.text }]}>{daysLeft}</Text>
+                  <Text style={[styles.statLabel, { color: colors.textSecondary }]}>DAYS LEFT</Text>
                 </View>
               </>
             ) : (
               <View style={styles.statCol}>
-                <Text style={styles.statNumber}>{daysLeft}</Text>
-                <Text style={styles.statLabel}>DAYS LEFT</Text>
+                <Text style={[styles.statNumber, { color: colors.text }]}>{daysLeft}</Text>
+                <Text style={[styles.statLabel, { color: colors.textSecondary }]}>DAYS LEFT</Text>
               </View>
             )}
           </View>
         </View>
 
         {/* ── Baby Details ─────────────────────────────────────────────────── */}
-        <Text style={styles.sectionTitle}>Baby Details</Text>
-        <View style={styles.listCard}>
-          {/* Baby Name — only editable row */}
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>Baby Details</Text>
+        <View style={[styles.listCard, { backgroundColor: colors.surface }]}>
           <ActiveRow
             iconName="person-outline"
-            iconBg={iconPrimaryBg}
-            iconColor={iconPrimary}
+            iconBg={colors.accent}
+            iconColor={colors.primary}
             label="Baby Name"
             value={babyName}
             isLast={false}
             onPress={openNameEdit}
           />
-          {/* Due Date — read-only, no edit entry point here */}
           <DisabledRow
             iconName="calendar-outline"
-            iconBg="#FFF8F0"
-            iconColor="#AAAAAA"
+            iconBg={colors.accent}
+            iconColor={colors.textSecondary}
             label="Due Date"
             value={dueDateRow}
             isLast={true}
@@ -318,8 +309,8 @@ export default function ProfileScreen() {
         </View>
 
         {/* ── Reminders ────────────────────────────────────────────────────── */}
-        <Text style={styles.sectionTitle}>Reminders</Text>
-        <View style={styles.listCard}>
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>Reminders</Text>
+        <View style={[styles.listCard, { backgroundColor: colors.surface }]}>
           <ReminderRow
             iconName="notifications-outline"
             iconBg={iconPrimaryBg}
@@ -353,15 +344,14 @@ export default function ProfileScreen() {
         </View>
 
         {isPremium ? (
-          /* ── Active premium state ── */
-          <View style={[styles.premiumActiveCard, { backgroundColor: '#FFFFFF' }]}>
+          <View style={[styles.premiumActiveCard, { backgroundColor: colors.surface }]}>
             <View style={styles.premiumTopRow}>
-              <View style={[styles.premiumIconCircle, { backgroundColor: '#F0FFF4' }]}>
+              <View style={[styles.premiumIconCircle, { backgroundColor: colors.accent }]}>
                 <Ionicons name="checkmark-circle" size={24} color="#34C759" />
               </View>
               <View style={{ flex: 1, marginLeft: 14 }}>
-                <Text style={styles.premiumCardTitle}>MommyCount Plus Active</Text>
-                <Text style={styles.premiumCardSubtitle}>All features unlocked</Text>
+                <Text style={[styles.premiumCardTitle, { color: colors.text }]}>MommyCount Plus Active</Text>
+                <Text style={[styles.premiumCardSubtitle, { color: colors.textSecondary }]}>All features unlocked</Text>
               </View>
             </View>
             <TouchableOpacity
@@ -375,26 +365,20 @@ export default function ProfileScreen() {
             </TouchableOpacity>
           </View>
         ) : (
-          /* ── Upgrade CTA ── */
-          <LinearGradient
-            colors={['#FFFFFF', colors.background]}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 0, y: 1 }}
-            style={styles.premiumCard}
-          >
+          <View style={[styles.premiumCard, { backgroundColor: colors.surface }]}>
             <View style={styles.premiumTopRow}>
-              <View style={[styles.premiumIconCircle, { backgroundColor: iconPrimaryBg }]}>
+              <View style={[styles.premiumIconCircle, { backgroundColor: colors.accent }]}>
                 <Ionicons name="heart" size={22} color={colors.primary} />
               </View>
               <View style={{ flex: 1, marginLeft: 14 }}>
-                <Text style={styles.premiumCardTitle}>MommyCount Plus</Text>
-                <Text style={styles.premiumCardSubtitle}>Make every memory perfect</Text>
+                <Text style={[styles.premiumCardTitle, { color: colors.text }]}>MommyCount Plus</Text>
+                <Text style={[styles.premiumCardSubtitle, { color: colors.textSecondary }]}>Make every memory perfect</Text>
               </View>
             </View>
 
             {PREMIUM_FEATURES.map((f, i) => (
               <View key={i} style={styles.featureRow}>
-                <View style={[styles.featureIconCircle, { backgroundColor: iconPrimaryBg }]}>
+                <View style={[styles.featureIconCircle, { backgroundColor: colors.accent }]}>
                   <Ionicons
                     name={f.icon as keyof typeof Ionicons.glyphMap}
                     size={16}
@@ -402,8 +386,8 @@ export default function ProfileScreen() {
                   />
                 </View>
                 <View style={{ flex: 1, marginLeft: 12 }}>
-                  <Text style={styles.featureTitle}>{f.title}</Text>
-                  <Text style={styles.featureSubtitle}>{f.subtitle}</Text>
+                  <Text style={[styles.featureTitle, { color: colors.text }]}>{f.title}</Text>
+                  <Text style={[styles.featureSubtitle, { color: colors.textSecondary }]}>{f.subtitle}</Text>
                 </View>
               </View>
             ))}
@@ -415,17 +399,17 @@ export default function ProfileScreen() {
             >
               <Text style={styles.ctaText}>Unlock Perfect Memories</Text>
             </TouchableOpacity>
-            <Text style={styles.ctaNote}>$4.99 / year  •  Cancel anytime</Text>
-          </LinearGradient>
+            <Text style={[styles.ctaNote, { color: colors.textSecondary }]}>$4.99 / year  •  Cancel anytime</Text>
+          </View>
         )}
 
         {/* ── App Settings ─────────────────────────────────────────────────── */}
-        <Text style={styles.sectionTitle}>App Settings</Text>
-        <View style={styles.listCard}>
+        <Text style={[styles.sectionTitle, { color: colors.text }]}>App Settings</Text>
+        <View style={[styles.listCard, { backgroundColor: colors.surface }]}>
           <ActiveRow
             iconName="globe-outline"
-            iconBg="#F0F8FF"
-            iconColor="#0298D1"
+            iconBg={colors.accent}
+            iconColor={colors.primary}
             label="Language"
             value="English"
             isLast={false}
@@ -433,8 +417,8 @@ export default function ProfileScreen() {
           />
           <ActiveRow
             iconName="moon-outline"
-            iconBg="#F5F0FF"
-            iconColor="#7B5EA7"
+            iconBg={colors.accent}
+            iconColor={colors.primary}
             label="Ambient Mode"
             value={isPremium ? '' : '✦ Plus'}
             isLast={false}
@@ -448,8 +432,8 @@ export default function ProfileScreen() {
           />
           <ActiveRow
             iconName="share-social-outline"
-            iconBg="#F0FFF4"
-            iconColor="#66BB6A"
+            iconBg={colors.accent}
+            iconColor={colors.primary}
             label="Share App"
             value=""
             isLast={false}
@@ -457,8 +441,8 @@ export default function ProfileScreen() {
           />
           <ActiveRow
             iconName="star-outline"
-            iconBg="#FFFBF0"
-            iconColor="#FFC107"
+            iconBg={colors.accent}
+            iconColor={colors.primary}
             label="Rate Us"
             value=""
             isLast={true}
@@ -470,15 +454,15 @@ export default function ProfileScreen() {
         <View style={styles.footer}>
           <View style={styles.footerLinks}>
             <TouchableOpacity>
-              <Text style={styles.footerLink}>Privacy Policy</Text>
+              <Text style={[styles.footerLink, { color: colors.textSecondary }]}>Privacy Policy</Text>
             </TouchableOpacity>
-            <Text style={styles.footerDot}>  •  </Text>
+            <Text style={[styles.footerDot, { color: colors.accent }]}>  •  </Text>
             <TouchableOpacity>
-              <Text style={styles.footerLink}>Terms of Use</Text>
+              <Text style={[styles.footerLink, { color: colors.textSecondary }]}>Terms of Use</Text>
             </TouchableOpacity>
-            <Text style={styles.footerDot}>  •  </Text>
+            <Text style={[styles.footerDot, { color: colors.accent }]}>  •  </Text>
             <TouchableOpacity>
-              <Text style={styles.footerLink}>Support</Text>
+              <Text style={[styles.footerLink, { color: colors.textSecondary }]}>Support</Text>
             </TouchableOpacity>
           </View>
           {!isPremium && (
@@ -489,7 +473,7 @@ export default function ProfileScreen() {
               <Text style={styles.restoreLink}>Restore Purchase</Text>
             </TouchableOpacity>
           )}
-          <Text style={styles.footerVersion}>Version 2.4.0 • Made with ♡ for moms</Text>
+          <Text style={[styles.footerVersion, { color: colors.textSecondary }]}>Version 2.4.0 • Made with ♡ for moms</Text>
         </View>
       </ScrollView>
 
@@ -504,14 +488,14 @@ export default function ProfileScreen() {
             activeOpacity={1}
             onPress={() => setIsEditingName(false)}
           />
-          <View style={styles.modalCard}>
-            <Text style={styles.modalTitle}>Edit Baby Name</Text>
+          <View style={[styles.modalCard, { backgroundColor: colors.surface }]}>
+            <Text style={[styles.modalTitle, { color: colors.text }]}>Edit Baby Name</Text>
             <TextInput
-              style={[styles.nameInput, { borderColor: colors.accent }]}
+              style={[styles.nameInput, { borderColor: colors.accent, color: colors.text, backgroundColor: colors.background }]}
               value={nameInput}
               onChangeText={setNameInput}
               placeholder="Enter baby name"
-              placeholderTextColor="#AAAAAA"
+              placeholderTextColor={colors.textSecondary}
               autoFocus
               selectTextOnFocus
               returnKeyType="done"
