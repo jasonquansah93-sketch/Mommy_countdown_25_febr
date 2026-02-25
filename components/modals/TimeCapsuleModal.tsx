@@ -25,6 +25,11 @@ import { RADIUS, SHADOW } from '../../constants/tokens';
 
 const LETTER_KEY = 'baby_time_capsule_letter';
 
+interface LetterData {
+  salutation: string;
+  body: string;
+}
+
 interface Props {
   visible: boolean;
   onClose: () => void;
@@ -33,14 +38,16 @@ interface Props {
 export default function TimeCapsuleModal({ visible, onClose }: Props) {
   const { colors } = useDesign();
   const insets = useSafeAreaInsets();
+  const [salutation, setSalutation] = useState('Dear little one,');
   const [letter, setLetter] = useState('');
   const [saved, setSaved] = useState(false);
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     if (visible) {
-      loadJSON<string>(LETTER_KEY).then((stored) => {
-        if (stored) setLetter(stored);
+      loadJSON<LetterData>(LETTER_KEY).then((stored) => {
+        if (stored?.body) setLetter(stored.body);
+        if (stored?.salutation) setSalutation(stored.salutation);
       });
       Animated.timing(fadeAnim, {
         toValue: 1,
@@ -55,7 +62,7 @@ export default function TimeCapsuleModal({ visible, onClose }: Props) {
   }, [visible]);
 
   const handleSave = async () => {
-    await saveJSON(LETTER_KEY, letter);
+    await saveJSON<LetterData>(LETTER_KEY, { salutation, body: letter });
     setSaved(true);
     setTimeout(() => setSaved(false), 2200);
   };
@@ -99,7 +106,19 @@ export default function TimeCapsuleModal({ visible, onClose }: Props) {
           <Animated.View style={{ opacity: fadeAnim }}>
             {/* Intro */}
             <View style={styles.introSection}>
-              <Text style={styles.introTitle}>Dear little one,</Text>
+              <View style={styles.salutationRow}>
+                <TextInput
+                  style={styles.introTitle}
+                  value={salutation}
+                  onChangeText={setSalutation}
+                  autoCorrect={false}
+                  autoCapitalize="words"
+                  returnKeyType="done"
+                  maxLength={40}
+                  selectTextOnFocus
+                />
+                <Ionicons name="pencil" size={14} color="#C4906A" style={styles.salutationEditIcon} />
+              </View>
               <Text style={styles.introDate}>{today}</Text>
               <Text style={styles.introSubtitle}>
                 Write what's in your heart right now. Your baby will read this one day.
@@ -197,12 +216,23 @@ const styles = StyleSheet.create({
   introSection: {
     marginBottom: 28,
   },
+  salutationRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 4,
+  },
   introTitle: {
     fontSize: 32,
     fontWeight: '300',
     color: '#2C2825',
     letterSpacing: -0.5,
-    marginBottom: 4,
+    flex: 1,
+    padding: 0,
+  },
+  salutationEditIcon: {
+    marginLeft: 6,
+    marginTop: 4,
+    opacity: 0.6,
   },
   introDate: {
     fontSize: 13,

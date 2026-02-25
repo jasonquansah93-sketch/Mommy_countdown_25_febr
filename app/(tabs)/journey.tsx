@@ -285,35 +285,6 @@ export default function JourneyScreen() {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.ctaSection}>
-          <TouchableOpacity
-            onPress={() => router.push('/modal/add-moment')}
-            activeOpacity={0.8}
-            style={[
-              styles.ctaButtonWrapper,
-              {
-                shadowColor: colors.primary,
-                shadowOffset: { width: 0, height: 6 },
-                shadowOpacity: 0.4,
-                shadowRadius: 16,
-                elevation: 10,
-              },
-            ]}
-          >
-            <LinearGradient
-              colors={[colors.primary, colors.secondary]}
-              start={{ x: 0, y: 0 }}
-              end={{ x: 1, y: 0 }}
-              style={styles.ctaButton}
-            >
-              <Text style={styles.ctaButtonText}>+ Add a Moment</Text>
-            </LinearGradient>
-          </TouchableOpacity>
-          <Text style={[styles.ctaHelper, { color: colors.textSecondary }]}>
-            Photo, note or memory from today
-          </Text>
-        </View>
-
         {/* Baby Kicks Counter */}
         <View style={styles.section}>
           <KicksCounter />
@@ -338,9 +309,28 @@ export default function JourneyScreen() {
         <TimeCapsuleModal visible={capsuleVisible} onClose={() => setCapsuleVisible(false)} />
 
         <View style={styles.section}>
-          <Text style={[styles.sectionTitle, { color: colors.text }]}>
-            Your Moments
-          </Text>
+          <View style={styles.momentsSectionHeader}>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>
+              Your Moments
+            </Text>
+            <TouchableOpacity
+              onPress={() => router.push('/modal/add-moment')}
+              activeOpacity={0.8}
+              style={[
+                styles.addMomentInlineBtn,
+                {
+                  backgroundColor: colors.primary,
+                  shadowColor: colors.primary,
+                  shadowOffset: { width: 0, height: 4 },
+                  shadowOpacity: 0.35,
+                  shadowRadius: 10,
+                  elevation: 6,
+                },
+              ]}
+            >
+              <Text style={styles.addMomentInlineBtnText}>+ Add</Text>
+            </TouchableOpacity>
+          </View>
 
           {recentMoments.length === 0 ? (
             <View style={[styles.placeholderCard]}>
@@ -470,6 +460,23 @@ const styles = StyleSheet.create({
   ctaSection: {
     marginTop: 28,
     marginBottom: 36,
+  },
+  momentsSectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 18,
+  },
+  addMomentInlineBtn: {
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 20,
+  },
+  addMomentInlineBtnText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: '700',
+    letterSpacing: 0.2,
   },
   ctaButtonWrapper: {
     marginBottom: 10,

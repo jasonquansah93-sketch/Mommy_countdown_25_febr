@@ -61,6 +61,13 @@ export function DesignProvider({ children }: { children: React.ReactNode }) {
     loadJSON<DesignSettings>(STORAGE_KEY).then((saved) => {
       if (saved) {
         const merged = { ...DEFAULT_SETTINGS, ...saved };
+        // Always re-derive colors from the current THEMES definition so that
+        // design system updates (e.g. palette changes) take effect immediately
+        // rather than being blocked by stale cached colors in AsyncStorage.
+        const liveTheme = THEMES.find((t) => t.id === merged.themeId);
+        if (liveTheme) {
+          merged.colors = liveTheme.colors;
+        }
         if (saved.hideGenderLabel === undefined) {
           merged.hideGenderLabel = saved.themeId === 'basic';
         }
