@@ -5,6 +5,7 @@ import {
   StyleSheet,
   Share,
   TouchableOpacity,
+  // TouchableOpacity still needed for edit + share buttons
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useProfile } from '../../context/ProfileContext';
@@ -16,8 +17,6 @@ import { getWeeksAndDays, getTimeUntilDueMs } from '../../utils/date';
 import GradientButton from './GradientButton';
 import { useRouter } from 'expo-router';
 import CountdownCardBackground from '../shared/CountdownCardBackground';
-
-type CountdownMode = 'weeks' | 'detailed';
 
 interface Props {
   onScrollToDetails?: () => void;
@@ -32,8 +31,6 @@ export default function HeroCountdownCard({ onScrollToDetails }: Props) {
   const { weeks, days } = getWeeksAndDays(profile.dueDate);
   const [time, setTime] = useState(getTimeUntilDueMs(profile.dueDate));
   const countdownStarted = profile.countdownStarted === true;
-
-  const [displayMode, setDisplayMode] = useState<CountdownMode>('weeks');
 
   useEffect(() => {
     if (!countdownStarted) return;
@@ -73,10 +70,6 @@ export default function HeroCountdownCard({ onScrollToDetails }: Props) {
   const handleShare = () => {
     const msg = `Only ${weeks} weeks and ${days} days until we meet our baby! 💕`;
     Share.share({ message: msg });
-  };
-
-  const toggleDisplayMode = () => {
-    setDisplayMode(prev => prev === 'weeks' ? 'detailed' : 'weeks');
   };
 
   return (
@@ -138,55 +131,25 @@ export default function HeroCountdownCard({ onScrollToDetails }: Props) {
               {design.headlineText || 'Meeting you in...'}
             </Text>
 
-            {/* Tappable countdown area to switch modes */}
-            <TouchableOpacity
-              onPress={toggleDisplayMode}
-              activeOpacity={0.8}
-              style={styles.countdownTouchable}
-            >
-              {displayMode === 'weeks' ? (
-                <>
-                  <View style={styles.primaryRow}>
-                    <CountUnit value={String(weeks).padStart(2, '0')} label="WEEKS" color={contentTextColor} />
-                    <View style={[styles.divider, { backgroundColor: colors.accent }]} />
-                    <CountUnit value={String(days).padStart(2, '0')} label="DAYS" color={contentTextColor} />
-                    <View style={[styles.divider, { backgroundColor: colors.accent }]} />
-                    <CountUnit value={String(time.hours).padStart(2, '0')} label="HOURS" color={contentTextColor} />
-                  </View>
+            {/* Static countdown display — always shows Weeks / Days / Hours */}
+            <View style={styles.countdownTouchable}>
+              <View style={styles.primaryRow}>
+                <CountUnit value={String(weeks).padStart(2, '0')} label="WEEKS" color={contentTextColor} />
+                <View style={[styles.divider, { backgroundColor: colors.accent }]} />
+                <CountUnit value={String(days).padStart(2, '0')} label="DAYS" color={contentTextColor} />
+                <View style={[styles.divider, { backgroundColor: colors.accent }]} />
+                <CountUnit value={String(time.hours).padStart(2, '0')} label="HOURS" color={contentTextColor} />
+              </View>
 
-                  {/* Secondary pill: MIN : SEC : MS */}
-                  <View style={[styles.secondaryPill, { backgroundColor: pillScrimColor }]}>
-                    <SmallUnit value={String(time.minutes).padStart(2, '0')} label="MIN" color={contentTextColor} textShadow={textShadowStyle} />
-                    <Text style={[styles.colon, { color: contentTextColor }, textShadowStyle]}>:</Text>
-                    <SmallUnit value={String(time.seconds).padStart(2, '0')} label="SEC" color={contentTextColor} textShadow={textShadowStyle} />
-                    <Text style={[styles.colon, { color: contentTextColor }, textShadowStyle]}>:</Text>
-                    <SmallUnit value={String(time.ms).padStart(2, '0')} label="MS" color={contentTextColor} style={{ opacity: 0.8 }} textShadow={textShadowStyle} />
-                  </View>
-                </>
-              ) : (
-                <>
-                  <View style={styles.primaryRow}>
-                    <CountUnit value={String(time.totalMinutes).padStart(2, '0')} label="MINUTES" color={contentTextColor} />
-                    <View style={[styles.divider, { backgroundColor: colors.accent }]} />
-                    <CountUnit value={String(time.seconds).padStart(2, '0')} label="SECONDS" color={contentTextColor} />
-                    <View style={[styles.divider, { backgroundColor: colors.accent }]} />
-                    <CountUnit value={String(time.ms).padStart(2, '0')} label="MS" color={contentTextColor} />
-                  </View>
-
-                  <View style={[styles.secondaryPill, { backgroundColor: pillScrimColor }]}>
-                    <SmallUnit value={String(weeks).padStart(2, '0')} label="WKS" color={contentTextColor} textShadow={textShadowStyle} />
-                    <Text style={[styles.colon, { color: contentTextColor }, textShadowStyle]}>:</Text>
-                    <SmallUnit value={String(days).padStart(2, '0')} label="DAYS" color={contentTextColor} textShadow={textShadowStyle} />
-                    <Text style={[styles.colon, { color: contentTextColor }, textShadowStyle]}>:</Text>
-                    <SmallUnit value={String(time.hours).padStart(2, '0')} label="HRS" color={contentTextColor} style={{ opacity: 0.8 }} textShadow={textShadowStyle} />
-                  </View>
-                </>
-              )}
-            </TouchableOpacity>
-
-            <Text style={[styles.modeHint, { color: colors.textSecondary }]}>
-              Tap countdown to switch view
-            </Text>
+              {/* Live MIN : SEC : MS pill */}
+              <View style={[styles.secondaryPill, { backgroundColor: pillScrimColor }]}>
+                <SmallUnit value={String(time.minutes).padStart(2, '0')} label="MIN" color={contentTextColor} textShadow={textShadowStyle} />
+                <Text style={[styles.colon, { color: contentTextColor }, textShadowStyle]}>:</Text>
+                <SmallUnit value={String(time.seconds).padStart(2, '0')} label="SEC" color={contentTextColor} textShadow={textShadowStyle} />
+                <Text style={[styles.colon, { color: contentTextColor }, textShadowStyle]}>:</Text>
+                <SmallUnit value={String(time.ms).padStart(2, '0')} label="MS" color={contentTextColor} style={{ opacity: 0.8 }} textShadow={textShadowStyle} />
+              </View>
+            </View>
 
             <GradientButton
               title="SHARE OUR COUNTDOWN 💛"
