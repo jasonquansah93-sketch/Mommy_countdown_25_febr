@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { View, Text, ScrollView, StyleSheet } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, Animated } from 'react-native';
 import { useProfile } from '../../context/ProfileContext';
 import { useDesign } from '../../context/DesignContext';
 import GradientHeader from '../../components/home/GradientHeader';
@@ -10,21 +10,27 @@ import PregnancyDetailsCard from '../../components/home/PregnancyDetailsCard';
 import GenderSelector from '../../components/home/GenderSelector';
 import CustomizeCTA from '../../components/home/CustomizeCTA';
 import ScreenBackground from '../../components/shared/ScreenBackground';
+import { useSessionEntrance } from '../../utils/entrance';
 
-// Approximate Y positions for scrolling
-const PREGNANCY_DETAILS_Y = 480; // Scroll target for "START YOUR COUNTDOWN" button
+// Approximate Y position for scrolling to details section
+const PREGNANCY_DETAILS_Y = 480;
+
+// ─── Animated section wrappers ─────────────────────────────────────────────
+// Each section gets its own stagger index so they cascade beautifully on first open.
+function Section({ index, children }: { index: number; children: React.ReactNode }) {
+  const { animStyle } = useSessionEntrance(index);
+  return <Animated.View style={animStyle}>{children}</Animated.View>;
+}
 
 export default function HomeScreen() {
   const { isLoaded } = useProfile();
   const { colors } = useDesign();
   const scrollRef = useRef<ScrollView>(null);
 
-  // Scroll to top (used when countdown is started from PregnancyDetailsCard)
   const scrollToTop = () => {
     scrollRef.current?.scrollTo({ y: 0, animated: true });
   };
 
-  // Scroll down to Pregnancy Details section (used when "START YOUR COUNTDOWN" is pressed in Hero)
   const scrollToDetails = () => {
     scrollRef.current?.scrollTo({ y: PREGNANCY_DETAILS_Y, animated: true });
   };
@@ -41,28 +47,52 @@ export default function HomeScreen() {
 
   return (
     <ScreenBackground>
-      <GradientHeader />
+      {/* Section 0: Header — arrives first */}
+      <Section index={0}>
+        <GradientHeader />
+      </Section>
+
       <ScrollView
         ref={scrollRef}
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <HeroCountdownCard onScrollToDetails={scrollToDetails} />
-        <TimeRemainingCard />
-        <JourneyProgress />
-        <PregnancyDetailsCard onCountdownStarted={scrollToTop} />
-        <GenderSelector />
-        <CustomizeCTA />
+        {/* Section 1: Hero Countdown Card */}
+        <Section index={1}>
+          <HeroCountdownCard onScrollToDetails={scrollToDetails} />
+        </Section>
+
+        {/* Section 2: Time Remaining — the big floating number */}
+        <Section index={2}>
+          <TimeRemainingCard />
+        </Section>
+
+        {/* Section 3: Journey Progress */}
+        <Section index={3}>
+          <JourneyProgress />
+        </Section>
+
+        {/* Section 4: Pregnancy Details */}
+        <Section index={4}>
+          <PregnancyDetailsCard onCountdownStarted={scrollToTop} />
+        </Section>
+
+        {/* Section 5: Gender Selector */}
+        <Section index={5}>
+          <GenderSelector />
+        </Section>
+
+        {/* Section 6: Customize CTA */}
+        <Section index={6}>
+          <CustomizeCTA />
+        </Section>
       </ScrollView>
     </ScreenBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
   center: {
     flex: 1,
     alignItems: 'center',
