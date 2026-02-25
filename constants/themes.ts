@@ -1,30 +1,33 @@
 import { AppTheme, ThemeColors } from '../types';
 
 /**
- * Warm Dark Taupe palette — "Apple Keynote meets premium lifestyle app"
+ * Warm Ivory / Light palette — "Apple product page meets premium lifestyle"
  *
  * Color philosophy:
- *   NOT cold purple-black, NOT bright candy pink.
- *   Think: dark warm stone, dark walnut, warm charcoal.
- *   Like Apple Keynote slides, Nomad gear, high-end minimalist interiors at night.
+ *   Warm, inviting, light. Not clinical white, not dark cinema.
+ *   Think: soft linen, warm sand, gentle morning light.
+ *   Designed for an emotionally warm, trust-building experience —
+ *   exactly right for the pregnancy/baby audience.
  *
- *   background  — warmest darkest tone (the canvas)
- *   surface     — slightly elevated warm dark (cards, sheets)
- *   primary     — the signature accent (warm, muted, refined)
- *   secondary   — lighter variant for gradients
- *   text        — warm off-white
- *   textSecondary — warm stone / muted
- *   accent      — subtle warm border / divider
+ *   background   — warm ivory canvas
+ *   surface      — clean white for cards (contrast vs. background)
+ *   primary      — the signature warm accent (terracotta, muted rose, etc.)
+ *   secondary    — lighter variant for gradients
+ *   text         — very dark warm brown (not cold black)
+ *   textSecondary — warm stone / mid-tone
+ *   accent       — light warm sand for borders / dividers
+ *
+ * Paywall stays dark/cinematic — that contrast is intentional and powerful.
  */
 
 export const DEFAULT_COLORS: ThemeColors = {
   primary: '#C4906A',
   secondary: '#D4AE8A',
-  background: '#1E1A14',
-  surface: '#2A2418',
-  text: '#F0EBE3',
-  textSecondary: '#8A7F70',
-  accent: '#3A3028',
+  background: '#F8F4EE',
+  surface: '#FFFFFF',
+  text: '#2C2825',
+  textSecondary: '#9A8F80',
+  accent: '#E8E2D9',
 };
 
 export const THEMES: AppTheme[] = [
@@ -37,39 +40,39 @@ export const THEMES: AppTheme[] = [
     id: 'lavender',
     name: 'Lavender',
     colors: {
-      primary: '#9878D4',
-      secondary: '#B8A0E8',
-      background: '#14101E',
-      surface: '#1E1A2E',
-      text: '#F5F0FF',
-      textSecondary: '#806890',
-      accent: '#28203E',
+      primary: '#9878B8',
+      secondary: '#B8A0D4',
+      background: '#F6F4FA',
+      surface: '#FFFFFF',
+      text: '#2A2030',
+      textSecondary: '#8A8098',
+      accent: '#E4DFF0',
     },
   },
   {
     id: 'ocean',
     name: 'Ocean',
     colors: {
-      primary: '#52A0CC',
-      secondary: '#82C4E4',
-      background: '#0A1218',
-      surface: '#141E28',
-      text: '#EEF6FF',
-      textSecondary: '#6090B0',
-      accent: '#1A2E3E',
+      primary: '#4A8CB8',
+      secondary: '#7AB0D0',
+      background: '#F2F7FB',
+      surface: '#FFFFFF',
+      text: '#1E2C38',
+      textSecondary: '#7090A8',
+      accent: '#D8EBF5',
     },
   },
   {
     id: 'sage',
     name: 'Sage',
     colors: {
-      primary: '#68A878',
-      secondary: '#92C8A0',
-      background: '#0C1410',
-      surface: '#162018',
-      text: '#EEF8F0',
-      textSecondary: '#688A78',
-      accent: '#1E3228',
+      primary: '#5A9870',
+      secondary: '#82BC90',
+      background: '#F3F8F4',
+      surface: '#FFFFFF',
+      text: '#1E2E22',
+      textSecondary: '#6A8870',
+      accent: '#D8EFE0',
     },
   },
   {
@@ -78,50 +81,50 @@ export const THEMES: AppTheme[] = [
     colors: {
       primary: '#D48050',
       secondary: '#E8A870',
-      background: '#1C1008',
-      surface: '#281808',
-      text: '#FFF4EC',
+      background: '#FBF5EF',
+      surface: '#FFFFFF',
+      text: '#2E1E12',
       textSecondary: '#A07850',
-      accent: '#3C2010',
+      accent: '#F0E0CC',
     },
   },
   {
     id: 'boy',
     name: 'Boy',
     colors: {
-      primary: '#6B9ED4',
-      secondary: '#90BCEA',
-      background: '#0E1218',
-      surface: '#181E28',
-      text: '#EDF2FA',
-      textSecondary: '#7A90B8',
-      accent: '#1E2A3A',
+      primary: '#4A80C4',
+      secondary: '#7AAAE0',
+      background: '#F2F6FB',
+      surface: '#FFFFFF',
+      text: '#1A2638',
+      textSecondary: '#6080A8',
+      accent: '#D8E8F8',
     },
   },
   {
     id: 'girl',
     name: 'Girl',
     colors: {
-      primary: '#D4708C',
-      secondary: '#E8A0B8',
-      background: '#1E1014',
-      surface: '#2A1820',
-      text: '#FAF0F4',
-      textSecondary: '#A07888',
-      accent: '#3A2028',
+      primary: '#C4607A',
+      secondary: '#E08898',
+      background: '#FBF4F6',
+      surface: '#FFFFFF',
+      text: '#2E1820',
+      textSecondary: '#A07080',
+      accent: '#F5E0E6',
     },
   },
   {
     id: 'surprise',
     name: 'Surprise',
     colors: {
-      primary: '#D4A860',
-      secondary: '#E8C880',
-      background: '#1A1208',
-      surface: '#261C0E',
-      text: '#FDF8EE',
+      primary: '#C4A050',
+      secondary: '#D8BF78',
+      background: '#FBF8F0',
+      surface: '#FFFFFF',
+      text: '#2A2010',
       textSecondary: '#A09060',
-      accent: '#382810',
+      accent: '#F0E8CC',
     },
   },
   {
@@ -130,11 +133,11 @@ export const THEMES: AppTheme[] = [
     colors: {
       primary: '#C4906A',
       secondary: '#D4AE8A',
-      background: '#1E1A14',
-      surface: '#2A2418',
-      text: '#F0EBE3',
-      textSecondary: '#8A7F70',
-      accent: '#3A3028',
+      background: '#F8F4EE',
+      surface: '#FFFFFF',
+      text: '#2C2825',
+      textSecondary: '#9A8F80',
+      accent: '#E8E2D9',
     },
   },
 ];

@@ -31,11 +31,13 @@ export default function ScreenBackground({ children, style }: Props) {
   const { colors } = useDesign();
   const reducedMotion = useReducedMotion();
 
-  // For dark themes: top = background, bottom = slightly deeper.
-  // For light themes: top = surface, bottom = accent-blended tint.
-  // Detection: if the background luminance is low (dark color), shade down.
+  // Subtle vertical gradient: top = background, bottom = slightly darker.
+  // For light themes (high luminance), use a very gentle shade shift (-6)
+  // so the gradient is barely perceptible — just enough for depth.
+  // For dark themes, a stronger shift (-18) creates more visible depth.
+  const isLight = parseInt(colors.background.slice(1, 3), 16) > 128;
   const top = colors.background;
-  const bottom = shadeColor(colors.background, -18);
+  const bottom = shadeColor(colors.background, isLight ? -6 : -18);
 
   const opacity = useRef(new Animated.Value(reducedMotion ? 1 : 0)).current;
   const translateY = useRef(new Animated.Value(reducedMotion ? 0 : 6)).current;

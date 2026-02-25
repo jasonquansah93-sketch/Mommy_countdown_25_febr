@@ -70,36 +70,39 @@ export const SPACING = {
   cardPad: 22,
 } as const;
 
-// ─── Glass ────────────────────────────────────────────────────────────────────
+// ─── Glass / Card surface ──────────────────────────────────────────────────────
 /**
- * Glassmorphism layer — simulates frosted glass on dark backgrounds.
- * Apply as: backgroundColor: GLASS.surface, borderWidth: 1, borderColor: GLASS.border, ...GLASS.shadow
+ * Card surface system — warm white cards floating on the ivory background.
  *
- * Works on any dark background regardless of hue.
- * The white-tinted rgba creates the "glass floating over depth" illusion.
+ * On light backgrounds:
+ *   surface = pure white (#FFFFFF / rgba equivalent)
+ *   border  = ultra-subtle warm dark border
+ *   shadow  = soft warm shadow (Apple product-page style)
+ *
+ * Usage: backgroundColor: GLASS.surface, borderWidth: 1, borderColor: GLASS.border, ...GLASS.shadow
  */
 export const GLASS = {
-  /** Very light white tint — the "glass" layer over the dark canvas */
-  surface: 'rgba(255,255,255,0.07)' as const,
-  /** Subtle luminous border — the edge of the glass pane */
-  border: 'rgba(255,255,255,0.11)' as const,
-  /** Stronger border for interactive / focused glass elements */
-  borderStrong: 'rgba(255,255,255,0.20)' as const,
-  /** Deep shadow that grounds the glass above the background */
+  /** White card surface — visibly lifted above the warm ivory background */
+  surface: '#FFFFFF' as const,
+  /** Ultra-subtle warm border — refines card edge without being harsh */
+  border: 'rgba(0,0,0,0.06)' as const,
+  /** Slightly stronger border for interactive or focused elements */
+  borderStrong: 'rgba(0,0,0,0.12)' as const,
+  /** Warm soft shadow — depth without darkness (Apple product style) */
   shadow: {
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.4,
-    shadowRadius: 24,
-    elevation: 10,
+    shadowColor: '#8B7355',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.12,
+    shadowRadius: 20,
+    elevation: 6,
   } as const,
-  /** Lighter shadow for small inline glass elements */
+  /** Lighter shadow for small inline elements */
   shadowSubtle: {
-    shadowColor: '#000',
+    shadowColor: '#8B7355',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
+    shadowOpacity: 0.08,
     shadowRadius: 10,
-    elevation: 4,
+    elevation: 3,
   } as const,
 } as const;
 
