@@ -1,16 +1,19 @@
 /**
- * TimeRemainingCard — tap-to-switch stat with organic levitation loop.
+ * TimeRemainingCard — live-updating tap-to-switch stat with floating animation.
  *
- * Tap anywhere on the stat to cycle through 5 display modes:
- *   days → weeks → hours → minutes → seconds → days ...
+ * Tap anywhere to cycle: days → weeks → hours → minutes → seconds → days
  *
- * The selected mode is persisted so it survives app restarts.
- * Large numbers (minutes/seconds) auto-scale font size to fit.
+ * All modes update in real-time via setInterval:
+ *   seconds  → every 1000ms  (counts down like a clock)
+ *   minutes  → every 1000ms  (updates the moment a new minute passes)
+ *   hours    → every 1000ms  (stays accurate)
+ *   days     → every 60000ms (daily resolution, light interval)
+ *   weeks    → every 60000ms
  *
- * The floating animation applies to all modes.
- * Respects system Reduce Motion.
+ * Values are derived from getTimeUntilDueMs() — the same source as the Hero card.
+ * Selected mode persists across app restarts.
  */
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -21,7 +24,7 @@ import {
 } from 'react-native';
 import { useProfile } from '../../context/ProfileContext';
 import { useDesign } from '../../context/DesignContext';
-import { getDaysRemaining } from '../../utils/date';
+import { getTimeUntilDueMs } from '../../utils/date';
 import { SPACING } from '../../constants/tokens';
 import { useReducedMotion } from '../../utils/motion';
 import { loadJSON, saveJSON } from '../../utils/storage';
@@ -29,55 +32,63 @@ import { loadJSON, saveJSON } from '../../utils/storage';
 // ─── Mode config ─────────────────────────────────────────────────────────────
 
 type TimeMode = 'days' | 'weeks' | 'hours' | 'minutes' | 'seconds';
-
 const MODES: TimeMode[] = ['days', 'weeks', 'hours', 'minutes', 'seconds'];
 const MODE_KEY = 'time_remaining_mode';
 
-interface ModeDisplay {
-  label: string;     // the overline label e.g. "TIME REMAINING"
-  unit: string;      // the unit suffix e.g. "days"
-  getValue: (daysLeft: number) => string;
-  fontSize: number;  // hero number font size
+/** Interval frequency per mode (ms). Seconds/minutes/hours all use 1000ms for accuracy. */
+const MODE_INTERVAL: Record<TimeMode, number> = {
+  seconds: 1000,
+  minutes: 1000,
+  hours:   1000,
+  days:    60000,
+  weeks:   60000,
+};
+
+interface ModeConfig {
+  unit: string;
+  fontSize: number;
+  getValue: (t: ReturnType<typeof getTimeUntilDueMs>) => string;
 }
 
-const MODE_CONFIG: Record<TimeMode, ModeDisplay> = {
+/** All values come from getTimeUntilDueMs() for consistency with the Hero card. */
+const MODE_CONFIG: Record<TimeMode, ModeConfig> = {
   days: {
-    label: 'TIME REMAINING',
     unit: 'days',
-    getValue: (d) => String(d),
     fontSize: 96,
+    getValue: (t) => String(t.days),
   },
   weeks: {
-    label: 'TIME REMAINING',
     unit: 'weeks',
-    // Show whole weeks only — days shown as sub-unit in unit label
-    getValue: (d) => String(Math.floor(d / 7)),
     fontSize: 96,
+    // Whole weeks only; remainder shown as sub-unit
+    getValue: (t) => String(Math.floor(t.days / 7)),
   },
   hours: {
-    label: 'TIME REMAINING',
     unit: 'hours',
-    getValue: (d) => String(d * 24).replace(/\B(?=(\d{3})+(?!\d))/g, ','),
     fontSize: 64,
+    // Total hours remaining
+    getValue: (t) => formatLarge(t.days * 24 + t.hours),
   },
   minutes: {
-    label: 'TIME REMAINING',
     unit: 'min',
-    getValue: (d) => String(d * 24 * 60).replace(/\B(?=(\d{3})+(?!\d))/g, ','),
     fontSize: 48,
+    getValue: (t) => formatLarge(t.totalMinutes),
   },
   seconds: {
-    label: 'TIME REMAINING',
     unit: 'sec',
-    getValue: (d) =>
-      String(d * 24 * 60 * 60).replace(/\B(?=(\d{3})+(?!\d))/g, ','),
     fontSize: 36,
+    // Total seconds remaining
+    getValue: (t) => formatLarge(t.days * 86400 + t.hours * 3600 + t.minutes * 60 + t.seconds),
   },
 };
 
-// ─── Animation constants ──────────────────────────────────────────────────────
+function formatLarge(n: number): string {
+  return String(Math.max(0, n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+// ─── Float animation constants ────────────────────────────────────────────────
 const FLOAT_AMPLITUDE = 8;
-const FLOAT_DURATION = 2200;
+const FLOAT_DURATION  = 2200;
 
 // ─── Component ───────────────────────────────────────────────────────────────
 
@@ -86,26 +97,40 @@ export default function TimeRemainingCard() {
   const { colors } = useDesign();
   const reducedMotion = useReducedMotion();
   const countdownStarted = profile.countdownStarted === true;
-  const daysLeft = getDaysRemaining(profile.dueDate);
 
   const [mode, setMode] = useState<TimeMode>('days');
+  const [timeData, setTimeData] = useState(() => getTimeUntilDueMs(profile.dueDate));
 
-  // Load persisted mode
+  // ── Persist mode ────────────────────────────────────────────────────────
   useEffect(() => {
     loadJSON<TimeMode>(MODE_KEY).then((saved) => {
       if (saved && MODES.includes(saved)) setMode(saved);
     });
   }, []);
 
-  const cycleMode = () => {
+  const cycleMode = useCallback(() => {
     setMode((prev) => {
       const next = MODES[(MODES.indexOf(prev) + 1) % MODES.length];
       saveJSON(MODE_KEY, next);
       return next;
     });
-  };
+  }, []);
 
-  // Floating animation
+  // ── Live interval — updates based on mode granularity ───────────────────
+  useEffect(() => {
+    if (!countdownStarted) return;
+
+    // Tick immediately on mode change so the value snaps to correct unit at once
+    setTimeData(getTimeUntilDueMs(profile.dueDate));
+
+    const interval = setInterval(() => {
+      setTimeData(getTimeUntilDueMs(profile.dueDate));
+    }, MODE_INTERVAL[mode]);
+
+    return () => clearInterval(interval);
+  }, [mode, profile.dueDate, countdownStarted]);
+
+  // ── Floating animation ───────────────────────────────────────────────────
   const floatY = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     if (reducedMotion) return;
@@ -130,8 +155,8 @@ export default function TimeRemainingCard() {
   }, [reducedMotion]);
 
   const cfg = MODE_CONFIG[mode];
-  const currentMode = MODES.indexOf(mode);
-  const nextMode = MODES[(currentMode + 1) % MODES.length];
+  const nextMode = MODES[(MODES.indexOf(mode) + 1) % MODES.length];
+  const remainderDays = timeData.days % 7;
 
   return (
     <TouchableOpacity
@@ -142,7 +167,7 @@ export default function TimeRemainingCard() {
       {/* Overline label + tap hint */}
       <View style={styles.labelRow}>
         <Text style={[styles.label, { color: colors.textSecondary }]}>
-          {cfg.label}
+          TIME REMAINING
         </Text>
         {countdownStarted && (
           <Text style={[styles.tapHint, { color: colors.primary }]}>
@@ -158,19 +183,18 @@ export default function TimeRemainingCard() {
           <Text
             style={[
               styles.number,
-              { color: colors.text, fontSize: cfg.fontSize,
-                lineHeight: cfg.fontSize + 4 },
+              { color: colors.text, fontSize: cfg.fontSize, lineHeight: cfg.fontSize + 4 },
             ]}
           >
-            {cfg.getValue(daysLeft)}
+            {cfg.getValue(timeData)}
           </Text>
           <Text style={[styles.unit, { color: colors.primary }]}>
             {cfg.unit}
           </Text>
-          {/* weeks: show remainder days as sub-label */}
-          {mode === 'weeks' && daysLeft % 7 > 0 && (
+          {/* weeks: show remainder days */}
+          {mode === 'weeks' && remainderDays > 0 && (
             <Text style={[styles.weekRemainder, { color: colors.textSecondary }]}>
-              +{daysLeft % 7}d
+              +{remainderDays}d
             </Text>
           )}
         </Animated.View>
