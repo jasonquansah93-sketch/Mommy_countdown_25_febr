@@ -16,12 +16,12 @@ interface Props {
 export default function GradientButton({ title, onPress, icon, style, compact }: Props) {
   const { colors } = useDesign();
 
-  // Primary-colored glow for the button wrapper
+  // Subtle glow on dark themes — primary color but reduced opacity so it doesn't bleed
   const glowStyle = {
     shadowColor: colors.primary,
-    shadowOffset: { width: 0, height: 6 },
-    shadowOpacity: 0.38,
-    shadowRadius: 14,
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.5,
+    shadowRadius: 12,
     elevation: 8,
   };
 

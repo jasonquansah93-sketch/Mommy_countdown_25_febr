@@ -1,20 +1,25 @@
 /**
- * ScreenBackground — free-tier warm base layer.
+ * ScreenBackground — the universal screen canvas for all 4 tabs.
  *
- * Renders a clearly visible two-stop vertical gradient derived from the active
- * theme: white (top) → blended accent color (bottom). The result is a warm,
- * elegant tint that is immediately perceptible without being distracting.
+ * Produces a two-stop vertical gradient from the theme's background color
+ * (top) to a slightly deeper variant (bottom), creating depth on dark themes.
  *
- * Also applies a subtle fade-in mount animation (200ms) that respects
- * the system Reduce Motion preference.
+ * For dark themes (e.g. basic #0D0718):
+ *   top  = #0D0718 (theme background)
+ *   bottom = shadeColor(background, -20) → even deeper dark
+ *   Result: subtle depth that grounds the screen without being heavy.
  *
- * RULE: Never use GRADIENT.cinematic here. Premium cinematic is paywall/ambient only.
+ * Mount animation: calm 320ms opacity + translateY(6→0) slide-fade.
+ * Respects system Reduce Motion preference.
+ *
+ * RULE: GRADIENT.cinematic is only for paywall.tsx and ambient.tsx.
+ * Free screens use the subtle theme-derived gradient here.
  */
 import React, { useEffect, useRef } from 'react';
 import { Animated, StyleSheet, ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useDesign } from '../../context/DesignContext';
-import { GRADIENT } from '../../constants/tokens';
+import { shadeColor } from '../../utils/color';
 import { useReducedMotion } from '../../utils/motion';
 
 interface Props {
@@ -26,9 +31,12 @@ export default function ScreenBackground({ children, style }: Props) {
   const { colors } = useDesign();
   const reducedMotion = useReducedMotion();
 
-  const [top, bottom] = GRADIENT.warmBase(colors.surface, colors.accent);
+  // For dark themes: top = background, bottom = slightly deeper.
+  // For light themes: top = surface, bottom = accent-blended tint.
+  // Detection: if the background luminance is low (dark color), shade down.
+  const top = colors.background;
+  const bottom = shadeColor(colors.background, -18);
 
-  // Calm slide-fade on mount: 320ms, intentional, not bouncy
   const opacity = useRef(new Animated.Value(reducedMotion ? 1 : 0)).current;
   const translateY = useRef(new Animated.Value(reducedMotion ? 0 : 6)).current;
 

@@ -1,7 +1,7 @@
 /**
- * Editorial minimal header — no gradient, no app-bar feel.
- * Blends with the warm ivory ScreenBackground.
- * The brand reads as a refined masthead, not a utility toolbar.
+ * Cinematic header — transparent over the dark ScreenBackground gradient.
+ * No separate background fill; the header floats on top of the canvas.
+ * Brand name in theme text color with primary-colored accent on "Count".
  */
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
@@ -20,23 +20,22 @@ export default function GradientHeader() {
       style={[
         styles.container,
         {
-          paddingTop: insets.top + 10,
-          backgroundColor: colors.surface,
+          paddingTop: insets.top + 12,
           borderBottomColor: colors.accent,
         },
       ]}
     >
       <View style={styles.left}>
-        <View style={[styles.heartDot, { backgroundColor: colors.primary }]}>
-          <Ionicons name="heart" size={14} color="#FFFFFF" />
+        <View style={[styles.heartDot, { backgroundColor: colors.primary + '30', borderColor: colors.primary + '60' }]}>
+          <Ionicons name="heart" size={14} color={colors.primary} />
         </View>
         <Text style={[styles.brand, { color: colors.text }]}>
           <Text style={styles.brandBold}>Mommy</Text>
-          <Text style={[styles.brandLight, { color: colors.primary }]}>Count</Text>
+          <Text style={[styles.brandAccent, { color: colors.primary }]}>Count</Text>
         </Text>
       </View>
       <TouchableOpacity
-        style={[styles.gearBtn, { borderColor: colors.accent }]}
+        style={[styles.gearBtn, { borderColor: colors.accent, backgroundColor: colors.surface + '80' }]}
         onPress={() => router.push('/(tabs)/profile')}
         activeOpacity={0.7}
       >
@@ -64,6 +63,7 @@ const styles = StyleSheet.create({
     width: 30,
     height: 30,
     borderRadius: 15,
+    borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -74,8 +74,8 @@ const styles = StyleSheet.create({
   brandBold: {
     fontWeight: '800',
   },
-  brandLight: {
-    fontWeight: '400',
+  brandAccent: {
+    fontWeight: '300',
   },
   gearBtn: {
     width: 36,
