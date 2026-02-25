@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   View,
   Text,
@@ -7,6 +7,8 @@ import {
   TouchableOpacity,
   // TouchableOpacity still needed for edit + share buttons
 } from 'react-native';
+import { captureRef } from 'react-native-view-shot';
+import * as Sharing from 'expo-sharing';
 import { Ionicons } from '@expo/vector-icons';
 import { useProfile } from '../../context/ProfileContext';
 import { useDesign } from '../../context/DesignContext';
@@ -27,6 +29,7 @@ export default function HeroCountdownCard({ onScrollToDetails }: Props) {
   const { colors, design } = useDesign();
   const { isPremium } = usePremium();
   const router = useRouter();
+  const cardRef = useRef<View>(null);
 
   const { weeks, days } = getWeeksAndDays(profile.dueDate);
   const [time, setTime] = useState(getTimeUntilDueMs(profile.dueDate));
@@ -67,9 +70,22 @@ export default function HeroCountdownCard({ onScrollToDetails }: Props) {
     ? { textShadowColor: 'rgba(0,0,0,0.55)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 4 }
     : undefined;
 
-  const handleShare = () => {
-    const msg = `Only ${weeks} weeks and ${days} days until we meet our baby! 💕`;
-    Share.share({ message: msg });
+  const handleShare = async () => {
+    try {
+      const uri = await captureRef(cardRef, { format: 'jpg', quality: 0.92 });
+      const canShare = await Sharing.isAvailableAsync();
+      if (canShare) {
+        await Sharing.shareAsync(uri, { mimeType: 'image/jpeg', dialogTitle: 'Share our countdown 💛' });
+      } else {
+        // Fallback: share text
+        const msg = `Only ${weeks} weeks and ${days} days until we meet our baby! 💕`;
+        Share.share({ message: msg });
+      }
+    } catch {
+      // Fallback to text share if image capture fails
+      const msg = `Only ${weeks} weeks and ${days} days until we meet our baby! 💕`;
+      Share.share({ message: msg });
+    }
   };
 
   return (
@@ -79,7 +95,7 @@ export default function HeroCountdownCard({ onScrollToDetails }: Props) {
       cardBgColor={colors.surface}
       cardStyle={styles.cardMargin}
     >
-      <View style={styles.innerCard}>
+      <View style={styles.innerCard} ref={cardRef} collapsable={false}>
         {/* Top row: gender badge + premium + edit */}
         <View style={styles.topRow}>
           {showGenderBadge && (

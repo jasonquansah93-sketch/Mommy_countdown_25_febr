@@ -1,10 +1,11 @@
 import React, { useEffect } from 'react';
-import { View, Text, ActivityIndicator } from 'react-native';
+import { View, Text, ActivityIndicator, AppState } from 'react-native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { useAppFonts } from '../hooks/useAppFonts';
 import { AppProvider } from '../context/AppProvider';
+import { heartbeatPulse } from '../utils/haptics';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -14,8 +15,18 @@ export default function RootLayout() {
   useEffect(() => {
     if (fontsLoaded || fontError) {
       SplashScreen.hideAsync();
+      // Heartbeat on initial launch
+      heartbeatPulse();
     }
   }, [fontsLoaded, fontError]);
+
+  useEffect(() => {
+    // Heartbeat every time app comes to foreground
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') heartbeatPulse();
+    });
+    return () => sub.remove();
+  }, []);
 
   if (!fontsLoaded && !fontError) {
     return (

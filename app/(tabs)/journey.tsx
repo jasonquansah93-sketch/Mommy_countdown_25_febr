@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -22,12 +22,15 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { loadJSON, saveJSON } from '../../utils/storage';
 import ScreenBackground from '../../components/shared/ScreenBackground';
 import { RADIUS, SPACING, GLASS } from '../../constants/tokens';
+import KicksCounter from '../../components/journey/KicksCounter';
+import TimeCapsuleModal from '../../components/modals/TimeCapsuleModal';
 
 const PAYWALL_100_KEY = 'mommy_paywall_100shown';
 
 export default function JourneyScreen() {
   const { colors } = useDesign();
   const router = useRouter();
+  const [capsuleVisible, setCapsuleVisible] = useState(false);
   const {
     pregnancies,
     currentPregnancy,
@@ -310,6 +313,29 @@ export default function JourneyScreen() {
             Photo, note or memory from today
           </Text>
         </View>
+
+        {/* Baby Kicks Counter */}
+        <View style={styles.section}>
+          <KicksCounter />
+        </View>
+
+        {/* Time Capsule */}
+        <TouchableOpacity
+          style={[styles.capsuleRow, { backgroundColor: GLASS.surface, borderColor: GLASS.border }, GLASS.shadowSubtle]}
+          onPress={() => setCapsuleVisible(true)}
+          activeOpacity={0.8}
+        >
+          <View style={[styles.capsuleIconWrap, { backgroundColor: colors.primary + '15' }]}>
+            <Ionicons name="mail-outline" size={20} color={colors.primary} />
+          </View>
+          <View style={styles.capsuleTextWrap}>
+            <Text style={[styles.capsuleTitle, { color: colors.text }]}>Write a letter to your baby</Text>
+            <Text style={[styles.capsuleSubtitle, { color: colors.textSecondary }]}>A time capsule they'll read one day</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
+        </TouchableOpacity>
+
+        <TimeCapsuleModal visible={capsuleVisible} onClose={() => setCapsuleVisible(false)} />
 
         <View style={styles.section}>
           <Text style={[styles.sectionTitle, { color: colors.text }]}>
@@ -607,5 +633,33 @@ const styles = StyleSheet.create({
   },
   bottomSpacer: {
     height: 100,
+  },
+  capsuleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: RADIUS.card,
+    borderWidth: 1,
+    padding: 16,
+    marginBottom: 36,
+  },
+  capsuleIconWrap: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 14,
+  },
+  capsuleTextWrap: {
+    flex: 1,
+  },
+  capsuleTitle: {
+    fontSize: 15,
+    fontWeight: '600',
+    marginBottom: 2,
+  },
+  capsuleSubtitle: {
+    fontSize: 13,
+    fontWeight: '400',
   },
 });
