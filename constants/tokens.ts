@@ -73,10 +73,11 @@ export const SPACING = {
 // ─── Gradients ────────────────────────────────────────────────────────────────
 export const GRADIENT = {
   /**
-   * PREMIUM-ONLY cinematic dark gradient.
+   * PREMIUM cinematic gradient — MORE saturated and vivid than free dark screens.
+   * Free screens use calm deep #0D0718. This is noticeably more vibrant.
    * Used exclusively on paywall.tsx and ambient.tsx.
    */
-  cinematic: ['#1a0829', '#3b0f6e', '#6a1b9a'] as const,
+  cinematic: ['#0A0420', '#2A0A6A', '#5A14A0', '#7B24C4'] as const,
 
   /**
    * Free base warm gradient — VISIBLY tinted from white to a blended accent.
