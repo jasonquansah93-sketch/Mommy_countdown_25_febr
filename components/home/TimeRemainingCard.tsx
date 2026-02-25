@@ -1,20 +1,55 @@
 /**
- * Editorial time stat — no card, no box, no border.
- * The large number sits directly on the ScreenBackground warm gradient,
- * feeling like a magazine spread rather than a UI widget.
+ * TimeRemainingCard — editorial hero stat with subtle levitation loop.
+ *
+ * The large day count softly floats up 8px and back, like it's breathing.
+ * Loop: 0 → -8px over 2200ms, then -8px → 0 over 2200ms, repeat.
+ * The easing (sin) makes it feel organic and alive, not mechanical.
+ *
+ * Respects system Reduce Motion: static when enabled.
  */
-import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { View, Text, StyleSheet, Animated, Easing } from 'react-native';
 import { useProfile } from '../../context/ProfileContext';
 import { useDesign } from '../../context/DesignContext';
 import { getDaysRemaining } from '../../utils/date';
 import { SPACING } from '../../constants/tokens';
+import { useReducedMotion } from '../../utils/motion';
+
+const FLOAT_AMPLITUDE = 8;
+const FLOAT_DURATION = 2200;
 
 export default function TimeRemainingCard() {
   const { profile } = useProfile();
   const { colors } = useDesign();
+  const reducedMotion = useReducedMotion();
   const countdownStarted = profile.countdownStarted === true;
   const daysLeft = getDaysRemaining(profile.dueDate);
+
+  const floatY = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    if (reducedMotion) return;
+
+    const loop = Animated.loop(
+      Animated.sequence([
+        Animated.timing(floatY, {
+          toValue: -FLOAT_AMPLITUDE,
+          duration: FLOAT_DURATION,
+          easing: Easing.inOut(Easing.sin),
+          useNativeDriver: true,
+        }),
+        Animated.timing(floatY, {
+          toValue: 0,
+          duration: FLOAT_DURATION,
+          easing: Easing.inOut(Easing.sin),
+          useNativeDriver: true,
+        }),
+      ])
+    );
+
+    loop.start();
+    return () => loop.stop();
+  }, [reducedMotion]);
 
   return (
     <View style={[styles.container, { borderTopColor: colors.accent }]}>
@@ -22,10 +57,12 @@ export default function TimeRemainingCard() {
         TIME REMAINING
       </Text>
       {countdownStarted ? (
-        <View style={styles.statRow}>
+        <Animated.View
+          style={[styles.statRow, { transform: [{ translateY: floatY }] }]}
+        >
           <Text style={[styles.number, { color: colors.text }]}>{daysLeft}</Text>
           <Text style={[styles.unit, { color: colors.primary }]}>days</Text>
-        </View>
+        </Animated.View>
       ) : (
         <View style={styles.statRow}>
           <Text style={[styles.numberMuted, { color: colors.accent }]}>—</Text>
@@ -44,6 +81,8 @@ const styles = StyleSheet.create({
     marginTop: 32,
     paddingTop: 28,
     borderTopWidth: 1,
+    /** Reserve vertical space so sibling components don't shift during float */
+    paddingBottom: FLOAT_AMPLITUDE + 4,
   },
   label: {
     fontSize: 11,
