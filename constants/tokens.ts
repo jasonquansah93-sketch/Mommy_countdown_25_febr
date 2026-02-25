@@ -70,6 +70,39 @@ export const SPACING = {
   cardPad: 22,
 } as const;
 
+// ─── Glass ────────────────────────────────────────────────────────────────────
+/**
+ * Glassmorphism layer — simulates frosted glass on dark backgrounds.
+ * Apply as: backgroundColor: GLASS.surface, borderWidth: 1, borderColor: GLASS.border, ...GLASS.shadow
+ *
+ * Works on any dark background regardless of hue.
+ * The white-tinted rgba creates the "glass floating over depth" illusion.
+ */
+export const GLASS = {
+  /** Very light white tint — the "glass" layer over the dark canvas */
+  surface: 'rgba(255,255,255,0.07)' as const,
+  /** Subtle luminous border — the edge of the glass pane */
+  border: 'rgba(255,255,255,0.11)' as const,
+  /** Stronger border for interactive / focused glass elements */
+  borderStrong: 'rgba(255,255,255,0.20)' as const,
+  /** Deep shadow that grounds the glass above the background */
+  shadow: {
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.4,
+    shadowRadius: 24,
+    elevation: 10,
+  } as const,
+  /** Lighter shadow for small inline glass elements */
+  shadowSubtle: {
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 10,
+    elevation: 4,
+  } as const,
+} as const;
+
 // ─── Gradients ────────────────────────────────────────────────────────────────
 export const GRADIENT = {
   /**
