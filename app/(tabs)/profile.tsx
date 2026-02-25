@@ -20,7 +20,7 @@ import { usePremium } from '../../context/PremiumContext';
 import { getDaysRemaining, formatDateLabel } from '../../utils/date';
 import { loadJSON, saveJSON } from '../../utils/storage';
 import ScreenBackground from '../../components/shared/ScreenBackground';
-import { SHADOW, RADIUS } from '../../constants/tokens';
+import { SHADOW, RADIUS, GLASS } from '../../constants/tokens';
 
 // ─── Reminders persistence ───────────────────────────────────────────────────
 const REMINDERS_KEY = 'mommy_reminders';
@@ -552,24 +552,26 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: 19,
-    borderWidth: 1.5,
+    borderWidth: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: GLASS.surface,
     marginTop: 2,
-    ...CARD_SHADOW,
+    ...GLASS.shadowSubtle,
   },
 
   // Profile Card
   profileCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: GLASS.surface,
+    borderWidth: 1,
+    borderColor: GLASS.border,
     borderRadius: CARD_RADIUS,
     alignItems: 'center',
     paddingTop: 28,
     paddingBottom: 20,
     paddingHorizontal: 16,
     marginBottom: 24,
-    ...CARD_SHADOW,
+    ...GLASS.shadow,
   },
   profileName: {
     fontSize: 20,
@@ -641,11 +643,13 @@ const styles = StyleSheet.create({
 
   // List card
   listCard: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: GLASS.surface,
+    borderWidth: 1,
+    borderColor: GLASS.border,
     borderRadius: CARD_RADIUS,
     marginBottom: 24,
     overflow: 'hidden',
-    ...CARD_SHADOW,
+    ...GLASS.shadow,
   },
   listRow: {
     flexDirection: 'row',
@@ -715,7 +719,10 @@ const styles = StyleSheet.create({
     borderRadius: CARD_RADIUS,
     padding: 18,
     marginBottom: 24,
-    ...CARD_SHADOW,
+    backgroundColor: GLASS.surface,
+    borderWidth: 1,
+    borderColor: GLASS.border,
+    ...GLASS.shadow,
   },
   premiumTopRow: {
     flexDirection: 'row',
@@ -785,7 +792,10 @@ const styles = StyleSheet.create({
     borderRadius: CARD_RADIUS,
     padding: 18,
     marginBottom: 24,
-    ...CARD_SHADOW,
+    backgroundColor: GLASS.surface,
+    borderWidth: 1,
+    borderColor: GLASS.border,
+    ...GLASS.shadow,
   },
   manageBtn: {
     marginTop: 12,
@@ -841,15 +851,13 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.4)',
   },
   modalCard: {
-    backgroundColor: '#FFFFFF',
     borderRadius: 20,
     padding: 24,
     width: '85%',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 12,
-    elevation: 10,
+    backgroundColor: GLASS.surface,
+    borderWidth: 1,
+    borderColor: GLASS.borderStrong,
+    ...GLASS.shadow,
   },
   modalTitle: {
     fontSize: 18,

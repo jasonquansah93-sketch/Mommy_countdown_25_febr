@@ -9,7 +9,7 @@ import { useProfile } from '../../context/ProfileContext';
 import { useDesign } from '../../context/DesignContext';
 import { getJourneyProgress, formatDateLabel } from '../../utils/date';
 import DatePickerModal from '../DatePickerModal';
-import { SHADOW, RADIUS, SPACING } from '../../constants/tokens';
+import { RADIUS, SPACING, GLASS } from '../../constants/tokens';
 
 export default function JourneyProgress() {
   const { profile, updateProfile } = useProfile();
@@ -45,7 +45,7 @@ export default function JourneyProgress() {
 
   return (
     <>
-      <View style={[styles.card, { backgroundColor: colors.surface }]}>
+      <View style={[styles.card]}>
         <View style={styles.headerRow}>
           <Text style={[styles.label, { color: colors.textSecondary }]}>JOURNEY PROGRESS</Text>
           <Text style={[styles.percent, { color: colors.primary }]}>
@@ -114,7 +114,10 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.card,
     paddingVertical: 22,
     paddingHorizontal: SPACING.cardPad,
-    ...SHADOW.subtle,
+    backgroundColor: GLASS.surface,
+    borderWidth: 1,
+    borderColor: GLASS.border,
+    ...GLASS.shadow,
   },
   headerRow: {
     flexDirection: 'row',

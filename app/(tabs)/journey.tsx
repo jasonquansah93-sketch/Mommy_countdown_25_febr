@@ -21,7 +21,7 @@ import { formatDateLabel, getDaysRemaining, getMilestoneDateState } from '../../
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { loadJSON, saveJSON } from '../../utils/storage';
 import ScreenBackground from '../../components/shared/ScreenBackground';
-import { SHADOW, RADIUS, SPACING } from '../../constants/tokens';
+import { RADIUS, SPACING, GLASS } from '../../constants/tokens';
 
 const PAYWALL_100_KEY = 'mommy_paywall_100shown';
 
@@ -92,7 +92,7 @@ export default function JourneyScreen() {
   const renderMomentItem = useCallback(
     ({ item }: { item: Moment }) => (
       <TouchableOpacity
-        style={[styles.momentCard, { backgroundColor: colors.surface }]}
+        style={[styles.momentCard]}
         onPress={() => handleMomentPress(item.id)}
         activeOpacity={0.8}
       >
@@ -317,15 +317,7 @@ export default function JourneyScreen() {
           </Text>
 
           {recentMoments.length === 0 ? (
-            <View
-              style={[
-                styles.placeholderCard,
-                {
-                  backgroundColor: colors.surface,
-                  borderColor: colors.accent,
-                },
-              ]}
-            >
+            <View style={[styles.placeholderCard]}>
               <Text
                 style={[styles.placeholderText, { color: colors.textSecondary }]}
               >
@@ -359,15 +351,7 @@ export default function JourneyScreen() {
           <Text style={[styles.sectionTitle, { color: colors.text }]}>
             Milestones
           </Text>
-          <View
-            style={[
-              styles.infoBox,
-              {
-                backgroundColor: colors.surface,
-                borderColor: colors.text,
-              },
-            ]}
-          >
+          <View style={[styles.infoBox]}>
             <Text style={[styles.infoBoxText, { color: colors.text }]}>
               Milestones are created automatically based on your due date. All
               milestones (past, current, and future) are shown here. You can add
@@ -376,15 +360,7 @@ export default function JourneyScreen() {
           </View>
 
           {currentPregnancy && (
-            <View
-              style={[
-                styles.milestoneContainer,
-                {
-                  backgroundColor: colors.surface,
-                  borderColor: colors.accent,
-                },
-              ]}
-            >
+            <View style={[styles.milestoneContainer]}>
               <FlatList
                 data={currentPregnancy.milestones.filter((m): m is Milestone => m.type === 'milestone')}
                 keyExtractor={(item) => item.id}
@@ -396,15 +372,7 @@ export default function JourneyScreen() {
           )}
         </View>
 
-        <View
-          style={[
-            styles.lowerInfoBox,
-            {
-              backgroundColor: colors.surface,
-              borderColor: colors.text,
-            },
-          ]}
-        >
+        <View style={[styles.lowerInfoBox]}>
           <Text style={[styles.lowerInfoText, { color: colors.text }]}>
             All milestones and moments will later come together in a beautiful
             pregnancy timeline or video.
@@ -512,7 +480,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 28,
     alignItems: 'center',
     justifyContent: 'center',
-    ...SHADOW.subtle,
+    backgroundColor: GLASS.surface,
+    borderWidth: 1,
+    borderColor: GLASS.border,
+    ...GLASS.shadow,
   },
   placeholderText: {
     fontSize: 15,
@@ -523,7 +494,10 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.card,
     padding: 16,
     paddingBottom: 20,
-    ...SHADOW.subtle,
+    backgroundColor: GLASS.surface,
+    borderWidth: 1,
+    borderColor: GLASS.border,
+    ...GLASS.shadow,
   },
   momentImage: {
     width: '100%',
@@ -559,6 +533,10 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.inner,
     padding: 18,
     marginBottom: 16,
+    backgroundColor: GLASS.surface,
+    borderWidth: 1,
+    borderColor: GLASS.border,
+    ...GLASS.shadowSubtle,
   },
   infoBoxText: {
     fontSize: 14,
@@ -567,7 +545,10 @@ const styles = StyleSheet.create({
   milestoneContainer: {
     borderRadius: RADIUS.card,
     overflow: 'hidden',
-    ...SHADOW.subtle,
+    backgroundColor: GLASS.surface,
+    borderWidth: 1,
+    borderColor: GLASS.border,
+    ...GLASS.shadow,
   },
   milestoneEntry: {
     flexDirection: 'row',
@@ -601,6 +582,10 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.inner,
     padding: 18,
     marginBottom: 40,
+    backgroundColor: GLASS.surface,
+    borderWidth: 1,
+    borderColor: GLASS.border,
+    ...GLASS.shadowSubtle,
   },
   lowerInfoText: {
     fontSize: 14,

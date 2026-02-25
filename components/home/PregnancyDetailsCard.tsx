@@ -12,7 +12,7 @@ import { useDesign } from '../../context/DesignContext';
 import { formatDateShort } from '../../utils/date';
 import GradientButton from './GradientButton';
 import DatePickerModal from '../DatePickerModal';
-import { SHADOW, RADIUS, SPACING } from '../../constants/tokens';
+import { RADIUS, SPACING, GLASS } from '../../constants/tokens';
 
 interface Props {
   onCountdownStarted?: () => void;
@@ -70,7 +70,7 @@ export default function PregnancyDetailsCard({ onCountdownStarted }: Props) {
         </View>
 
         {/* Card */}
-        <View style={[styles.card, { backgroundColor: colors.surface }]}>
+        <View style={[styles.card]}>
           {/* Start date */}
           <Text style={[styles.fieldLabel, { color: colors.textSecondary }]}>
             START DATE
@@ -155,7 +155,10 @@ const styles = StyleSheet.create({
   card: {
     borderRadius: RADIUS.card,
     padding: SPACING.cardPad,
-    ...SHADOW.subtle,
+    backgroundColor: GLASS.surface,
+    borderWidth: 1,
+    borderColor: GLASS.border,
+    ...GLASS.shadow,
   },
   fieldLabel: {
     fontSize: 11,

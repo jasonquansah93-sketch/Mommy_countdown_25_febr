@@ -3,7 +3,7 @@ import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useProfile } from '../../context/ProfileContext';
 import { useDesign } from '../../context/DesignContext';
-import { SHADOW, RADIUS, SPACING } from '../../constants/tokens';
+import { RADIUS, SPACING, GLASS } from '../../constants/tokens';
 
 const GENDERS: {
   key: 'boy' | 'girl' | 'surprise';
@@ -22,7 +22,7 @@ export default function GenderSelector() {
   const selected = profile.gender ?? 'surprise';
 
   return (
-    <View style={[styles.card, { backgroundColor: colors.surface }]}>
+    <View style={[styles.card]}>
       <Text style={[styles.title, { color: colors.text }]}>IT'S A...</Text>
       <View style={styles.row}>
         {GENDERS.map((g) => {
@@ -34,7 +34,7 @@ export default function GenderSelector() {
                 styles.option,
                 {
                   borderColor: isSelected ? g.selectedBorder : colors.accent,
-                  backgroundColor: isSelected ? g.selectedBorder + '18' : colors.surface,
+                  backgroundColor: isSelected ? g.selectedBorder + '18' : GLASS.surface,
                   borderWidth: isSelected ? 2 : 1,
                 },
                 isSelected && {
@@ -75,7 +75,10 @@ const styles = StyleSheet.create({
     marginTop: SPACING.cardGap,
     borderRadius: RADIUS.card,
     padding: SPACING.cardPad,
-    ...SHADOW.subtle,
+    backgroundColor: GLASS.surface,
+    borderWidth: 1,
+    borderColor: GLASS.border,
+    ...GLASS.shadow,
   },
   title: {
     fontSize: 15,
